@@ -2,6 +2,8 @@
 /*package com.github.starcatcher21.stargazer;
 
 import com.github.starcatcher21.stargazer.datagen.*;
+import com.github.starcatcher21.stargazer.datagen.loot.*;
+import com.github.starcatcher21.stargazer.datagen.tag.*;
 import com.github.starcatcher21.stargazer.datagen.lang.ModEngLangProvider;
 import com.github.starcatcher21.stargazer.datagen.worldgen.BiomesProvider;
 import com.github.starcatcher21.stargazer.datagen.worldgen.ConfiguredFeaturesProvider;

@@ -12,18 +12,18 @@ public class PureGoldSword extends SwordItem {
     @Override
     public
     //? if < 26.1.2 {
-    /*boolean
-    *///? } else {
-    void
-    //? }
+    boolean
+    //? } else {
+    /*void
+    *///? }
     hurtEnemy(ItemStack itemStack, LivingEntity mob, LivingEntity attacker) {
         //? if < 26.1.2 {
-        /*var hurt =
-        *///? }
+        var hurt =
+        //? }
                 super.hurtEnemy(itemStack, mob, attacker);
         mob.igniteForSeconds(5);
         //? if < 26.1.2 {
-        /*return hurt;
-        *///? }
+        return hurt;
+        //? }
     }
 }

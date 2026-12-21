@@ -1,17 +1,13 @@
 /*? if fabric || neoforge {*/
-package com.github.starcatcher21.stargazer.datagen;
+package com.github.starcatcher21.stargazer.datagen.loot;
 
 import com.github.starcatcher21.stargazer.block.ModBlock;
-import com.github.starcatcher21.stargazer.block.clases.Hedge;
 import com.github.starcatcher21.stargazer.block.clases.StarBerryBushBlock;
 import com.github.starcatcher21.stargazer.block.clases.moon.geode_fruit.GeodeFruit;
 import com.github.starcatcher21.stargazer.block.clases.moon.geode_fruit.GeodeFruitStage;
 import com.github.starcatcher21.stargazer.block.clases.moon.plants.MoonCrop;
-import com.github.starcatcher21.stargazer.block.clases.star.barrier.StarBarrierBlock;
 import com.github.starcatcher21.stargazer.block.register.*;
-import com.github.starcatcher21.stargazer.entity.Star;
 import com.github.starcatcher21.stargazer.item.ModItems;
-import com.github.starcatcher21.stargazer.worldgen.features.trees.nebulas.Red;
 //? if fabric {
 /*import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
@@ -23,12 +19,12 @@ import java.util.Set;
 import java.util.function.Function;
 //?}
 //? if >= 26.2 {
-import net.minecraft.advancements.predicates.StatePropertiesPredicate;
-//?} else if 26.1.2 {
+/*import net.minecraft.advancements.predicates.StatePropertiesPredicate;
+*///?} else if 26.1.2 {
 /*import net.minecraft.advancements.criterion.StatePropertiesPredicate;
 *///? } else {
-/*import net.minecraft.advancements.critereon.StatePropertiesPredicate;
-*///?}
+import net.minecraft.advancements.critereon.StatePropertiesPredicate;
+//?}
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
@@ -40,10 +36,10 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 //? if >= 26.1.2 {
-import net.minecraft.world.level.block.FlowerBedBlock;
-//?} else {
-/*import com.github.starcatcher21.stargazer.block.older1211.FlowerBedBlock;
-*///?}
+/*import net.minecraft.world.level.block.FlowerBedBlock;
+*///?} else {
+import com.github.starcatcher21.stargazer.block.older1211.FlowerBedBlock;
+//?}
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -56,6 +52,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemBlockStatePrope
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+
 import java.util.concurrent.CompletableFuture;
 
 public class LootTableProvider
@@ -142,7 +139,15 @@ public class LootTableProvider
         dropSelf(MoonBlocks.FUZZY_BALL.get());
         dropSelf(Wander.UMBRELLA_LOG.get());
         dropSelf(MoonBlocks.CRYSTALIZER.get());
-        add(RedOrbBlocks.CRYSTALLED_RED_ROCK.get(), oreDrops(RedOrbBlocks.CRYSTALLED_RED_ROCK.get(), ModItems.GEM_FRAGMENTS.get(), 1.0f, 4.0f));
+        dropSelf(Wander.MARBLE.get());
+        dropSelf(Wander.MARBLE_BRICKS.get());
+        add(Wander.MARBLE_BRICKS_SLAB.get(), createSlabItemTable(Wander.MARBLE_BRICKS_SLAB.get()));
+        dropSelf(Wander.MARBLE_BRICKS_STAIRS.get());
+        dropSelf(Wander.MARBLE_BRICKS_WALL.get());
+        dropSelf(Wander.MARBLE_STAIRS.get());
+        add(Wander.MARBLE_SLAB.get(), createSlabItemTable(Wander.MARBLE_SLAB.get()));
+        dropSelf(Wander.MARBLE_WALL.get());
+        dropSelf(Wander.MARBLE_PILLAR.get());
         add(Wander.TRUNN_LEAVES.get(), createLeavesDrops(Wander.TRUNN_LEAVES.get(), Wander.TRUNN_SAPLING.get(), 0.035F));
         add(MoonBlocks.FUZZY_LEAVES.get(), createLeavesDrops(MoonBlocks.FUZZY_LEAVES.get(), MoonBlocks.FUZZY_BALL.get(), 0.035F));
         add(Wander.UMBRELLA_LEAVES.get(), createLeavesDrops(Wander.UMBRELLA_LEAVES.get(), Wander.UMBRELLA_SAPLING.get(), 0.035F));
@@ -387,8 +392,8 @@ public class LootTableProvider
         dropSelf(Hedges.MOON_HEDGE.get());
         dropSelf(Hedges.OAK_HEDGE.get());
         //? if >= 26.1.2 {
-        dropSelf(Hedges.PALE_HEDGE.get());
-        //? }
+        /*dropSelf(Hedges.PALE_HEDGE.get());
+        *///? }
         dropSelf(Hedges.SPRUCE_HEDGE.get());
         dropSelf(Hedges.STAR_HEDGE.get());
         dropSelf(Hedges.YERI_HEDGE.get());

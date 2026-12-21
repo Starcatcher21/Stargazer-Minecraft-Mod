@@ -6,15 +6,15 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.dimension.DimensionType;
 //? if >= 26.1.2 {
-import net.minecraft.world.attribute.EnvironmentAttributeMap;
+/*import net.minecraft.world.attribute.EnvironmentAttributeMap;
 import net.minecraft.world.level.CardinalLighting;
-//? }
+*///? }
 
 import java.util.Optional;
 import java.util.OptionalLong;
@@ -28,7 +28,7 @@ public class DimensionTypesProvider {
 
     private static ResourceKey<DimensionType> key(String name) {
         return ResourceKey.create(Registries.DIMENSION_TYPE,
-                Identifier.fromNamespaceAndPath(Stargazer.MOD_ID, name));
+                ResourceLocation.fromNamespaceAndPath(Stargazer.MOD_ID, name));
     }
 
     /**
@@ -52,7 +52,7 @@ public class DimensionTypesProvider {
      */
     private static DimensionType dim(BootstrapContext<DimensionType> context, float ambientLight, boolean hasFixedTime) {
         //? if >= 26.1.2 {
-        HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
+        /*HolderGetter<Block> blocks = context.lookup(Registries.BLOCK);
         return new DimensionType(
                 hasFixedTime,
                 true,
@@ -73,8 +73,8 @@ public class DimensionTypesProvider {
                 HolderSet.empty(),
                 Optional.empty()
         );
-        //? } else {
-        /*return new DimensionType(
+        *///? } else {
+        return new DimensionType(
                 hasFixedTime ? OptionalLong.of(6000L) : OptionalLong.empty(),
                 true,   // hasSkylight
                 true,   // hasCeiling
@@ -87,7 +87,7 @@ public class DimensionTypesProvider {
                 384,    // height
                 384,    // logicalHeight
                 BlockTags.INFINIBURN_END,
-                Identifier.withDefaultNamespace("the_end"), // effects
+                ResourceLocation.withDefaultNamespace("the_end"), // effects
                 ambientLight,
                 new DimensionType.MonsterSettings(
                         false,                  // piglinSafe
@@ -96,7 +96,7 @@ public class DimensionTypesProvider {
                         0                       // monster_spawn_block_light_limit
                 )
         );
-        *///? }
+        //? }
     }
 
     public static void bootstrap(BootstrapContext<DimensionType> context) {

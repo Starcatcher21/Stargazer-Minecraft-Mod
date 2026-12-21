@@ -11,7 +11,7 @@ import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.animal.sniffer.SnifferAi;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
@@ -20,7 +20,7 @@ import net.minecraft.world.level.block.Block;
 public class ItemGroup {
     public static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Stargazer.MOD_ID, Registries.CREATIVE_MODE_TAB);
 
-    public static final RegistrySupplier<CreativeModeTab> STAR_GROUP = TABS.register(Identifier.fromNamespaceAndPath(Stargazer.MOD_ID, "star_group"), () -> CreativeTabRegistry.create(
+    public static final RegistrySupplier<CreativeModeTab> STAR_GROUP = TABS.register(ResourceLocation.fromNamespaceAndPath(Stargazer.MOD_ID, "star_group"), () -> CreativeTabRegistry.create(
             builder -> builder
                     .icon(() -> new ItemStack(ModItems.YELLOW_STAR.get()))
                     .title(Component.translatable("itemGroup.Stargazer"))
@@ -296,8 +296,8 @@ public class ItemGroup {
                         output.accept(Hedges.JUNGLE_HEDGE.get());
                         output.accept(Hedges.MANGROVE_HEDGE.get());
                         //? if >= 26.2 {
-                        output.accept(Hedges.PALE_HEDGE.get());
-                        //? }
+                        /*output.accept(Hedges.PALE_HEDGE.get());
+                        *///? }
                         output.accept(Hedges.SPRUCE_HEDGE.get());
                         output.accept(Hedges.MOON_HEDGE.get());
                         output.accept(Hedges.CURVE_HEDGE.get());
@@ -417,6 +417,15 @@ public class ItemGroup {
                         output.accept(ModItems.SOL_CRYSTAL.get());
                         output.accept(Wander.CRYOSTONE.get());
                         output.accept(Wander.COBBLED_CRYOSTONE.get());
+                        output.accept(Wander.MARBLE.get());
+                        output.accept(Wander.MARBLE_SLAB.get());
+                        output.accept(Wander.MARBLE_STAIRS.get());
+                        output.accept(Wander.MARBLE_WALL.get());
+                        output.accept(Wander.MARBLE_BRICKS.get());
+                        output.accept(Wander.MARBLE_BRICKS_SLAB.get());
+                        output.accept(Wander.MARBLE_BRICKS_STAIRS.get());
+                        output.accept(Wander.MARBLE_BRICKS_WALL.get());
+                        output.accept(Wander.MARBLE_PILLAR.get());
                     })
     ));
 

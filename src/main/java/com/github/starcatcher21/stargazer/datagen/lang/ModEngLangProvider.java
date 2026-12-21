@@ -76,10 +76,10 @@ public class ModEngLangProvider
         } else if (key instanceof net.minecraft.tags.TagKey<?> tag) {
             add(tag, value);
         //? if >= 26.2 {
-        } else if (key instanceof net.minecraft.resources.Identifier identifier) {
-        //?} else {
-        /*} else if (key instanceof net.minecraft.resources.ResourceLocation identifier) {
-        *///?}
+        /*} else if (key instanceof net.minecraft.resources.Identifier identifier) {
+        *///?} else {
+        } else if (key instanceof net.minecraft.resources.ResourceLocation identifier) {
+        //?}
             add(identifier.toLanguageKey(), value);
         } else {
             throw new IllegalArgumentException("Unsupported translation key type: " + key.getClass().getName());
@@ -112,10 +112,10 @@ public class ModEngLangProvider
             } else if (key instanceof net.minecraft.tags.TagKey<?> tag) {
                 translationBuilder.add(tag, value);
             //? if >= 26.2 {
-            } else if (key instanceof net.minecraft.resources.Identifier identifier) {
-            //?} else {
-            /^} else if (key instanceof net.minecraft.resources.ResourceLocation identifier) {
-            ^///?}
+            /^} else if (key instanceof net.minecraft.resources.Identifier identifier) {
+            ^///?} else {
+            } else if (key instanceof net.minecraft.resources.ResourceLocation identifier) {
+            //?}
                 translationBuilder.add(identifier, value);
             } else {
                 throw new IllegalArgumentException("Unsupported translation key type: " + key.getClass().getName());
@@ -500,8 +500,8 @@ public class ModEngLangProvider
         translationBuilder.add(Hedges.MOON_HEDGE.get(), "Moon Hedge");
         translationBuilder.add(Hedges.OAK_HEDGE.get(), "Oak Hedge");
         //? if >= 26.2 {
-        translationBuilder.add(Hedges.PALE_HEDGE.get(), "Pale Oak Hedge");
-        //? }
+        /*translationBuilder.add(Hedges.PALE_HEDGE.get(), "Pale Oak Hedge");
+        *///? }
         translationBuilder.add(Hedges.SPRUCE_HEDGE.get(), "Spruce Hedge");
         translationBuilder.add(Hedges.STAR_HEDGE.get(), "Star Hedge");
         translationBuilder.add(Hedges.YERI_HEDGE.get(), "Yeri Hedge");
@@ -592,14 +592,23 @@ public class ModEngLangProvider
         translationBuilder.add(ModItems.IRON_DUST.get(), "Iron Dust");
         translationBuilder.add(ModItems.GOLD_DUST.get(), "Gold Dust");
         translationBuilder.add(ModItems.SUPERNOVA.get(), "Supernova");
+        translationBuilder.add(Wander.MARBLE_BRICKS.get(), "Marble Bricks");
+        translationBuilder.add(Wander.MARBLE_BRICKS_STAIRS.get(), "Marble Bricks Stairs");
+        translationBuilder.add(Wander.MARBLE_BRICKS_SLAB.get(), "Marble Bricks Slab");
+        translationBuilder.add(Wander.MARBLE_BRICKS_WALL.get(), "Marble Bricks Wall");
+        translationBuilder.add(Wander.MARBLE.get(), "Marble");
+        translationBuilder.add(Wander.MARBLE_STAIRS.get(), "Marble Stairs");
+        translationBuilder.add(Wander.MARBLE_SLAB.get(), "Marble Slab");
+        translationBuilder.add(Wander.MARBLE_WALL.get(), "Marble Wall");
+        translationBuilder.add(Wander.MARBLE_PILLAR.get(), "Marble Pillar");
     }
 
     private static String potionTranslationName(Object potion) {
         //? if >= 26.2 {
-        return ((net.minecraft.world.item.alchemy.Potion) potion).name();
-        //?} else {
-        /*return BuiltInRegistries.POTION.getKey((net.minecraft.world.item.alchemy.Potion) potion).getPath();
-        *///?}
+        /*return ((net.minecraft.world.item.alchemy.Potion) potion).name();
+        *///?} else {
+        return BuiltInRegistries.POTION.getKey((net.minecraft.world.item.alchemy.Potion) potion).getPath();
+        //?}
     }
 }
 //?}

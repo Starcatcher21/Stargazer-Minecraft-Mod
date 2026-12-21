@@ -11,14 +11,14 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 //? if >= 26.1.2 {
-import net.minecraft.util.random.WeightedList;
-//? } else {
-/*import net.minecraft.util.random.SimpleWeightedRandomList;
-*///? }
+/*import net.minecraft.util.random.WeightedList;
+*///? } else {
+import net.minecraft.util.random.SimpleWeightedRandomList;
+//? }
 import net.minecraft.util.valueproviders.ConstantInt;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.WeightedListInt;
@@ -112,7 +112,7 @@ public class PlacedFeaturesProvider {
 
     private static ResourceKey<PlacedFeature> key(String name) {
         return ResourceKey.create(Registries.PLACED_FEATURE,
-                Identifier.fromNamespaceAndPath(Stargazer.MOD_ID, name));
+                ResourceLocation.fromNamespaceAndPath(Stargazer.MOD_ID, name));
     }
 
     private static void place(BootstrapContext<PlacedFeature> context,
@@ -212,10 +212,10 @@ public class PlacedFeaturesProvider {
         return List.of(
                 CountPlacement.of(new WeightedListInt(
                         //? if >= 26.1.2 {
-                        WeightedList.<IntProvider>builder()
-                        //? } else {
-                        /*SimpleWeightedRandomList.<IntProvider>builder()
-                        *///? }
+                        /*WeightedList.<IntProvider>builder()
+                        *///? } else {
+                        SimpleWeightedRandomList.<IntProvider>builder()
+                        //? }
                             .add(ConstantInt.of(10), 9)
                             .add(ConstantInt.of(9), 1)
                             .build()

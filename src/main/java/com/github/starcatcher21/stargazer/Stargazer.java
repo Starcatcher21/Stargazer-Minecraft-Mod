@@ -17,8 +17,8 @@ import com.github.starcatcher21.stargazer.effects.StatusEffects;
 import com.github.starcatcher21.stargazer.renderer.CustomRederPipelines;
 import com.github.starcatcher21.stargazer.entity.EntityRegistry;
 //? if >= 26.1.2 {
-import com.github.starcatcher21.stargazer.item.ConsumeEffectsRegistry;
-//? }
+/*import com.github.starcatcher21.stargazer.item.ConsumeEffectsRegistry;
+*///? }
 import com.github.starcatcher21.stargazer.item.ModItems;
 import com.github.starcatcher21.stargazer.mechanics.DamageTypeRegistry;
 import com.github.starcatcher21.stargazer.mechanics.PlayerCosmicGrav;
@@ -70,8 +70,8 @@ import net.neoforged.neoforge.common.NeoForge;
 //?}
 
 //? if neoforge && < 26.1.2 {
-/*import com.github.starcatcher21.stargazer.renderer.NeoforgeEffects;
-*///? }
+import com.github.starcatcher21.stargazer.renderer.NeoforgeEffects;
+//? }
 
 //? if neoforge {
 @Mod(Stargazer.MOD_ID)
@@ -101,7 +101,7 @@ public final class Stargazer
     public Stargazer(IEventBus modEventBus, Dist dist) {
         modEventBus.addListener(this::commonSetup);
         //? if >= 26.1.2 {
-        modEventBus.addListener(
+        /*modEventBus.addListener(
                 net.neoforged.neoforge.data.event.GatherDataEvent.Server.class,
                 com.github.starcatcher21.stargazer.datagen.NeoForgeDataGenerator::gatherServerData
         );
@@ -109,21 +109,21 @@ public final class Stargazer
                 net.neoforged.neoforge.data.event.GatherDataEvent.Client.class,
                 com.github.starcatcher21.stargazer.datagen.NeoForgeDataGenerator::gatherClientData
         );
-        //?} else {
-        /*modEventBus.addListener(NeoForgeDataGenerator::gatherData);
+        *///?} else {
+        modEventBus.addListener(NeoForgeDataGenerator::gatherData);
         ArmorMaterial.register(modEventBus);
-        *///?}
+        //?}
 
         RegistryKeys.ENTITY_DATA_SERIALIZERS.register(modEventBus);
         StargazerAttributes.init(modEventBus);
         //? if < 26.1.2 {
-        /*Criterias.init(modEventBus);
-        *///?}
+        Criterias.init(modEventBus);
+        //?}
 
         initCommon();
         //? if < 26.1.2 {
-        /*modEventBus.addListener(CustomRederPipelines::onRegisterShaders);
-        *///? } else {
+        modEventBus.addListener(CustomRederPipelines::onRegisterShaders);
+        //? } else {
         
         //? }
 //        modEventBus.addListener(CustomRederPipelines::onRegisterRenderPipelines);
@@ -131,16 +131,16 @@ public final class Stargazer
         if (dist.isClient()) {
             modEventBus.addListener(NeoForgeClientScreensEvents::registerScreens);
             //? if < 26.1.2 {
-            /*modEventBus.addListener(NeoforgeEffects::onRegisterEffects);
-            *///?} else {
-            NeoForge.EVENT_BUS.register(ClientRecipes.Sync.class);
+            modEventBus.addListener(NeoforgeEffects::onRegisterEffects);
+            //?} else {
+            /*NeoForge.EVENT_BUS.register(ClientRecipes.Sync.class);
             NeoForge.EVENT_BUS.register(ClientRecipes.Receive.class);
-            //? }
-            //? if >= 26.1.2 {
-            modEventBus.addListener(NeoForgeFluidClientEvents::registerFluidModels);
-             //? } else {
-            /*modEventBus.addListener(NeoForgeFluidClientEvents::registerClientExtensions);
             *///? }
+            //? if >= 26.1.2 {
+            /*modEventBus.addListener(NeoForgeFluidClientEvents::registerFluidModels);
+             *///? } else {
+            modEventBus.addListener(NeoForgeFluidClientEvents::registerClientExtensions);
+            //? }
             modEventBus.addListener(NeoforgeParticleRegistration::register);
             StargazerClient.initClient();
             NeoForge.EVENT_BUS.addListener(StargazerNeoForgeRenderEvents::onRenderLevelStage);
@@ -175,8 +175,8 @@ public final class Stargazer
         BiomeReg.init();
         BiomeTags.init();
         //? if >= 26.1.2 {
-        ConsumeEffectsRegistry.init();
-        //? }
+        /*ConsumeEffectsRegistry.init();
+        *///? }
         BlockTypes.init();
         PointOfIntrests.init();
         ItemGroup.init();
@@ -192,10 +192,10 @@ public final class Stargazer
         LifecycleEvent.SERVER_STARTED.register(server -> {
             var registryManager = server.registryAccess();
             //? if >= 26.1.2 {
-            long patternCount = registryManager.lookupOrThrow(RegistryKeys.STAR_PATTERN).size();
-             //?} else {
-            /*long patternCount = registryManager.lookupOrThrow(RegistryKeys.STAR_PATTERN).listElements().count();
-            *///?}
+            /*long patternCount = registryManager.lookupOrThrow(RegistryKeys.STAR_PATTERN).size();
+             *///?} else {
+            long patternCount = registryManager.lookupOrThrow(RegistryKeys.STAR_PATTERN).listElements().count();
+            //?}
             LOGGER.info("Loaded: " + patternCount + " Star Patterns");
         });
 
@@ -212,16 +212,16 @@ public final class Stargazer
         TickEvent.SERVER_POST.register(server -> {
             AtomicBoolean current = new AtomicBoolean(true);
             //? if < 26.1.2 {
-            /*current.set(server.overworld()
+            current.set(server.overworld()
                     .getGameRules()
                     .getBoolean(GameRules.MOON));
-            *///? } else {
-            GameRules.MOON.listen(rule -> {
+            //? } else {
+            /*GameRules.MOON.listen(rule -> {
                 current.set(server.overworld()
                         .getGameRules()
                         .get(rule));
             });
-            //? }
+            *///? }
 
             if (current.get() != lastMoonRule) {
                 lastMoonRule = current.get();

@@ -179,14 +179,14 @@ dependencies {
     }
 
     // --- StarLib ---
-    val starlibProject = stonecutter.current.project
-    val starlibVersion = stonecutter.current.version
     val classifier = if (is121) ":dev" else ""
 
-    val starlibCoordinate =
-        "com.github.starcatcher21.Starlib:$starlibProject:$starlibVersion$classifier@jar"
+    if (isFabric) {
+        implementation("com.github.starcatcher21.starlib:${project.mod.prop("starlib_version")}-${stonecutter.current.version}:fabric$classifier@jar")
+    } else if (isNeoForge) {
+        implementation("com.github.starcatcher21.starlib:${project.mod.prop("starlib_version")}-${stonecutter.current.version}:neoforge$classifier@jar")
+    }
 
-    implementation(starlibCoordinate)
 
     // --- Fabric Energy API (teamreborn:energy, Fabric only) ---
     if (isFabric) {

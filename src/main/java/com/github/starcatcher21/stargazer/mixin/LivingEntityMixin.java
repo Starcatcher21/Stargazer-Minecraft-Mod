@@ -1,6 +1,6 @@
 package com.github.starcatcher21.stargazer.mixin;
 
-import com.github.starcatcher21.stargazer.datagen.FluidTagProvider;
+import com.github.starcatcher21.stargazer.datagen.tag.FluidTagProvider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.level.material.FluidState;

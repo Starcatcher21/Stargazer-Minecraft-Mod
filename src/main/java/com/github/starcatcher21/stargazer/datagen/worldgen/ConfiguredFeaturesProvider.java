@@ -8,13 +8,13 @@ import com.github.starcatcher21.starlib.worldgen.features.trees.TreeConfig;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 //? if >= 26.1.2 {
-import net.minecraft.util.random.WeightedList;
-//? } else {
-/*import net.minecraft.util.random.SimpleWeightedRandomList;
-*///? }
+/*import net.minecraft.util.random.WeightedList;
+*///? } else {
+import net.minecraft.util.random.SimpleWeightedRandomList;
+//? }
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
@@ -83,8 +83,8 @@ public class ConfiguredFeaturesProvider {
             Blocks.BUDDING_AMETHYST.defaultBlockState()
     );
 
-    private static Identifier id(String name) {
-        return Identifier.fromNamespaceAndPath(Stargazer.MOD_ID, name);
+    private static ResourceLocation id(String name) {
+        return ResourceLocation.fromNamespaceAndPath(Stargazer.MOD_ID, name);
     }
 
     private static ResourceKey<ConfiguredFeature<?, ?>> key(String name) {
@@ -94,8 +94,8 @@ public class ConfiguredFeaturesProvider {
     private static Feature<?> feature(String name) {
         return BuiltInRegistries.FEATURE.get(id(name))
                 //? if >= 26.1.2 {
-                .get().value()
-                //? }
+                /*.get().value()
+                *///? }
                 ;
     }
 
@@ -120,19 +120,19 @@ public class ConfiguredFeaturesProvider {
                                       ResourceKey<ConfiguredFeature<?, ?>> key,
                                       BlockState... states) {
         //? if < 26.1.2 {
-        /*var builder = SimpleWeightedRandomList.<BlockState>builder();
+        var builder = SimpleWeightedRandomList.<BlockState>builder();
         for (var state : states) {
             builder.add(state, 1);
         }
-        *///? }
+        //? }
         context.register(key, new ConfiguredFeature<>(
                 Feature.SIMPLE_BLOCK,
                 new SimpleBlockConfiguration(new WeightedStateProvider(
                         //? if >= 26.1.2 {
-                        WeightedList.of(states)
-                        //? } else {
-                        /*builder.build()
-                        *///? }
+                        /*WeightedList.of(states)
+                        *///? } else {
+                        builder.build()
+                        //? }
                 ))
         ));
     }

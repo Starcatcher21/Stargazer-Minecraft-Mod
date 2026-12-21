@@ -1,24 +1,19 @@
 //? if neoforge {
 package com.github.starcatcher21.stargazer.datagen;
 
-import com.github.starcatcher21.stargazer.Stargazer;
+import com.github.starcatcher21.stargazer.datagen.loot.*;
+import com.github.starcatcher21.stargazer.datagen.tag.BlockTagProvider;
+import com.github.starcatcher21.stargazer.datagen.tag.FluidTagProvider;
+import com.github.starcatcher21.stargazer.datagen.tag.ItemTagProvider;
 import com.github.starcatcher21.stargazer.datagen.worldgen.WorldGenProvider;
-import com.sun.jna.platform.win32.WinBase;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.registries.RegistryPatchGenerator;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 import net.minecraft.data.loot.LootTableProvider.SubProviderEntry;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 
-import java.io.IOException;
-import java.io.UncheckedIOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -27,7 +22,7 @@ public final class NeoForgeDataGenerator {
     private NeoForgeDataGenerator() {}
 
     //? if >= 26.2 {
-    public static void gatherServerData(GatherDataEvent.Server event) {
+    /*public static void gatherServerData(GatherDataEvent.Server event) {
         gatherData(event);
     }
 
@@ -41,11 +36,11 @@ public final class NeoForgeDataGenerator {
                 event.getLookupProvider()
         ));
     }
-    //?}
+    *///?}
 
     public static void gatherData(GatherDataEvent event) {
         //? if >= 26.2 {
-        if (event instanceof GatherDataEvent.Server) {
+        /*if (event instanceof GatherDataEvent.Server) {
             event.addProvider(new WorldGenProvider(
                     event.getGenerator().getPackOutput(),
                     event.getLookupProvider()
@@ -104,8 +99,8 @@ public final class NeoForgeDataGenerator {
                     event.getLookupProvider()
             ));
         }
-        //?} else {
-        /*event.getGenerator().addProvider(
+        *///?} else {
+        event.getGenerator().addProvider(
                 event.includeServer(),
                 new BlockTagProvider(
                         event.getGenerator().getPackOutput(),
@@ -212,7 +207,7 @@ public final class NeoForgeDataGenerator {
                         patchedLookup
                 )
         );
-        *///?}
+        //?}
     }
 }
 //?}

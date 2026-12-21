@@ -10,11 +10,12 @@ import com.github.starcatcher21.stargazer.block.clases.teleporter.EndTeleporter;
 import com.github.starcatcher21.stargazer.block.clases.teleporter.RedTeleporter;
 import com.github.starcatcher21.stargazer.block.register.*;
 import com.github.starcatcher21.stargazer.item.ModItems;
+import com.github.starcatcher21.starlib.blockitems.BlockRegistry;
 import com.mojang.serialization.MapCodec;
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.effect.MobEffects;
@@ -35,45 +36,28 @@ public class ModBlock {
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Stargazer.MOD_ID, Registries.BLOCK);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Stargazer.MOD_ID, Registries.ITEM);
+    public static final BlockRegistry BLOCK_REGISTRY = new BlockRegistry(Stargazer.MOD_ID, BLOCKS, ITEMS);
 
-    private static final Map<Identifier, Block> INSTANCE_CACHE = new ConcurrentHashMap<>();
-
-    public static void cacheBlock(Identifier id, Block block) {
-        if (id != null && block != null) {
-            INSTANCE_CACHE.put(id, block);
-        }
-    }
-
-    public static Block getRaw(RegistrySupplier<Block> supplier) {
-        if (supplier == null) return null;
-        Identifier id = supplier.getId();
-        if (id != null) {
-            Block cached = INSTANCE_CACHE.get(id);
-            if (cached != null) return cached;
-        }
-        return supplier.get();
-    }
-
-    public static final RegistrySupplier<Block> GRAVE = register("grave", Grave::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> GRAVE = BLOCK_REGISTRY.register("grave", Grave::new, BlockBehaviour.Properties.of()
             .strength(1.0f)
             .noOcclusion()
             .sound(SoundType.STONE)
             .pushReaction(PushReaction.DESTROY)
     );
 
-    public static final RegistrySupplier<Block> NEGATIVE_BLOCK = register("negative_block", NegativeBlock::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> NEGATIVE_BLOCK = BLOCK_REGISTRY.register("negative_block", NegativeBlock::new, BlockBehaviour.Properties.of()
             .noOcclusion()
             //? if >= 26.2 {
-            .noCollision()
-            //? } else {
-            /*.noCollission()
-            *///? }
+            /*.noCollision()
+            *///? } else {
+            .noCollission()
+            //? }
             .requiresCorrectToolForDrops()
             .strength(0.2f)
             .pushReaction(PushReaction.BLOCK)
     );
 
-    public static final RegistrySupplier<Block> INFESTED_CALCITE = register("infested_calcite", InfestedCalcite::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> INFESTED_CALCITE = BLOCK_REGISTRY.register("infested_calcite", InfestedCalcite::new, BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_PURPLE)
             .strength(1.4f)
             .randomTicks()
@@ -81,7 +65,7 @@ public class ModBlock {
             .requiresCorrectToolForDrops()
     );
 
-    public static final RegistrySupplier<Block> BONE_LEAVES = register("bone_leaves", Block::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> BONE_LEAVES = BLOCK_REGISTRY.register("bone_leaves", Block::new, BlockBehaviour.Properties.of()
             .forceSolidOn()
             .noOcclusion()
             .sound(SoundType.GRASS)
@@ -89,116 +73,94 @@ public class ModBlock {
             .mapColor(MapColor.SNOW)
     );
 
-    public static final RegistrySupplier<Block> BONEFLOWER = register("boneflower", settings -> new CosmicFlower(MobEffects.BLINDNESS, 5.0f, settings), BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> BONEFLOWER = BLOCK_REGISTRY.register("boneflower", settings -> new CosmicFlower(MobEffects.BLINDNESS, 5.0f, settings), BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_PURPLE)
             //? if >= 26.2 {
-            .noCollision()
-             //? } else {
-            /*.noCollission()
-            *///? }
+            /*.noCollision()
+             *///? } else {
+            .noCollission()
+            //? }
             .instabreak()
             .sound(SoundType.GRASS)
             .offsetType(BlockBehaviour.OffsetType.XZ)
             .pushReaction(PushReaction.DESTROY)
     );
 
-    public static final RegistrySupplier<Block> POTTED_BONEFLOWER = registerWoItem("potted_boneflower", settings -> new FlowerPotBlock(getRaw(BONEFLOWER), settings), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_ALLIUM).noOcclusion());
+    public static final RegistrySupplier<Block> POTTED_BONEFLOWER = BLOCK_REGISTRY.registerWoItem("potted_boneflower", settings -> new FlowerPotBlock(BlockRegistry.getRaw(BONEFLOWER), settings), BlockBehaviour.Properties.ofFullCopy(Blocks.POTTED_ALLIUM).noOcclusion());
 
-    public static final RegistrySupplier<Block> COPPER_TELEPORTER = registerWoItem("copper_teleporter", CopperTeleporter::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> COPPER_TELEPORTER = BLOCK_REGISTRY.registerWoItem("copper_teleporter", CopperTeleporter::new, BlockBehaviour.Properties.of()
             .forceSolidOn()
             .requiresCorrectToolForDrops().strength(2.0f, 40.0f)
             .noOcclusion()
             .sound(SoundType.COPPER)
     );
 
-    public static final RegistrySupplier<Block> DARK_TELEPORTER = registerWoItem("dark_teleporter", DarkTeleporter::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> DARK_TELEPORTER = BLOCK_REGISTRY.registerWoItem("dark_teleporter", DarkTeleporter::new, BlockBehaviour.Properties.of()
             .forceSolidOn()
             .requiresCorrectToolForDrops().strength(2.0f, 40.0f)
             .noOcclusion()
             .sound(SoundType.NETHER_BRICKS)
     );
 
-    public static final RegistrySupplier<Block> END_TELEPORTER = registerWoItem("end_teleporter", EndTeleporter::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> END_TELEPORTER = BLOCK_REGISTRY.registerWoItem("end_teleporter", EndTeleporter::new, BlockBehaviour.Properties.of()
             .forceSolidOn()
             .requiresCorrectToolForDrops().strength(2.0f, 40.0f)
             .noOcclusion()
             .sound(SoundType.STONE)
     );
 
-    public static final RegistrySupplier<Block> RED_TELEPORTER = registerWoItem("red_teleporter", RedTeleporter::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> RED_TELEPORTER = BLOCK_REGISTRY.registerWoItem("red_teleporter", RedTeleporter::new, BlockBehaviour.Properties.of()
             .forceSolidOn()
             .requiresCorrectToolForDrops().strength(2.0f, 40.0f)
             .noOcclusion()
             .sound(SoundType.STONE)
     );
 
-    public static final RegistrySupplier<Block> SPRINKLER = register("sprinkler", Sprinkler::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> SPRINKLER = BLOCK_REGISTRY.register("sprinkler", Sprinkler::new, BlockBehaviour.Properties.of()
             .forceSolidOn()
             .noOcclusion()
             .requiresCorrectToolForDrops().strength(2.0f, 40.0f)
             .sound(SoundType.METAL)
     );
 
-    public static final RegistrySupplier<Block> MOON_WELDER = register("moon_welder", MoonWelder::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> MOON_WELDER = BLOCK_REGISTRY.register("moon_welder", MoonWelder::new, BlockBehaviour.Properties.of()
             .forceSolidOn()
             .noOcclusion()
             .requiresCorrectToolForDrops().strength(2.0f, 2.0f)
             .sound(SoundType.METAL)
     );
 
-    public static final RegistrySupplier<Block> AMETHYST_DUST_BLOCK = register("amethyst_dust_block", properties -> /*? if >= 26.2 { */new SandBlock(new ColorRGBA(0x8B5DCAFF), properties) /*? } else { */ /*new FallingBlock(properties) {
+    public static final RegistrySupplier<Block> AMETHYST_DUST_BLOCK = BLOCK_REGISTRY.register("amethyst_dust_block", properties -> /*? if >= 26.2 { *//*new SandBlock(new ColorRGBA(0x8B5DCAFF), properties) *//*? } else { */ new FallingBlock(properties) {
                 @Override
                 protected MapCodec<? extends FallingBlock> codec() {
                     return simpleCodec(c -> this);
                 }
-            } *//*? } */, BlockBehaviour.Properties.of()
+            } /*? } */, BlockBehaviour.Properties.of()
             .sound(SoundType.SAND)
     );
-    public static final RegistrySupplier<Block> PURE_AMETHYST_DUST_BLOCK = register("pure_amethyst_dust_block", properties -> /*? if >= 26.2 { */new SandBlock(new ColorRGBA(0x8B5DCAFF), properties) /*? } else { */ /*new FallingBlock(properties) {
+    public static final RegistrySupplier<Block> PURE_AMETHYST_DUST_BLOCK = BLOCK_REGISTRY.register("pure_amethyst_dust_block", properties -> /*? if >= 26.2 { *//*new SandBlock(new ColorRGBA(0x8B5DCAFF), properties) *//*? } else { */ new FallingBlock(properties) {
                 @Override
                 protected MapCodec<? extends FallingBlock> codec() {
                     return simpleCodec(c -> this);
                 }
-            } *//*? } */, BlockBehaviour.Properties.of()
+            } /*? } */, BlockBehaviour.Properties.of()
             .sound(SoundType.SAND)
     );
-    public static final RegistrySupplier<Block> AMETHYST_BRICKS = register("amethyst_bricks", Block::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> AMETHYST_BRICKS = BLOCK_REGISTRY.register("amethyst_bricks", Block::new, BlockBehaviour.Properties.of()
             .sound(SoundType.AMETHYST)
             .requiresCorrectToolForDrops()
             .mapColor(MapColor.COLOR_PURPLE)
             .strength(1.5F)
     );
-    public static final RegistrySupplier<Block> SPACE_JAM_BLOCK = register("space_jam_block", SpaceJamBlock::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> SPACE_JAM_BLOCK = BLOCK_REGISTRY.register("space_jam_block", SpaceJamBlock::new, BlockBehaviour.Properties.of()
             .noOcclusion()
             .instabreak()
             .sound(SoundType.HONEY_BLOCK)
     );
-    public static final RegistrySupplier<Block> UNTITLED = register("untitled", Block::new, BlockBehaviour.Properties.of()
+    public static final RegistrySupplier<Block> UNTITLED = BLOCK_REGISTRY.register("untitled", Block::new, BlockBehaviour.Properties.of()
             .mapColor(MapColor.COLOR_PINK)
             .strength(1.5F)
     );
-
-    public static RegistrySupplier<Block> register(String path, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties settings) {
-        RegistrySupplier<Block> blockSupplier = registerWoItem(path, factory, settings);
-
-        Identifier identifier =Identifier.fromNamespaceAndPath(Stargazer.MOD_ID, path);
-        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, identifier);
-
-        ITEMS.register(path, () -> new BlockItem(getRaw(blockSupplier), new Item.Properties()/*? if >= 26.2 { */.useBlockDescriptionPrefix().setId(itemKey)/*? } */));
-
-        return blockSupplier;
-    }
-
-    public static RegistrySupplier<Block> registerWoItem(String path, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties settings) {
-        Identifier identifier =Identifier.fromNamespaceAndPath(Stargazer.MOD_ID, path);
-        ResourceKey<Block> registryKey = ResourceKey.create(Registries.BLOCK, identifier);
-
-        return BLOCKS.register(path, () -> {
-            Block block = factory.apply(settings/*? if >= 26.2 { */ .setId(registryKey) /*? } */);
-            INSTANCE_CACHE.put(identifier, block);
-            return block;
-        });
-    }
 
     public static void init() {
         MoonBlocks.init();

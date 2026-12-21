@@ -6,15 +6,15 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.Music;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 //? if >= 26.1.2 {
-import net.minecraft.world.entity.EntityTypes;
+/*import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.attribute.*;
-//? }
+*///? }
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSpecialEffects;
 import net.minecraft.world.level.biome.BiomeGenerationSettings;
@@ -61,7 +61,7 @@ public class BiomesProvider {
     // --- background music ---
     private static final Music COSMIC = new Music(
             Holder.direct(SoundEvent.createVariableRangeEvent(
-                    Identifier.fromNamespaceAndPath(Stargazer.MOD_ID, "cosmic.music"))),
+                    ResourceLocation.fromNamespaceAndPath(Stargazer.MOD_ID, "cosmic.music"))),
             0, 0, false);
 
     // --- shared vegetation templates ---
@@ -71,7 +71,7 @@ public class BiomesProvider {
 
     private static ResourceKey<Biome> key(String name) {
         return ResourceKey.create(Registries.BIOME,
-                Identifier.fromNamespaceAndPath(Stargazer.MOD_ID, name));
+                ResourceLocation.fromNamespaceAndPath(Stargazer.MOD_ID, name));
     }
 
     // --- effect presets ---
@@ -80,10 +80,10 @@ public class BiomesProvider {
     private static BiomeSpecialEffects dark() {
         return new BiomeSpecialEffects.Builder()
                 //? if < 26.1.2 {
-                /*.fogColor(FOG)
+                .fogColor(FOG)
                 .waterFogColor(FOG)
                 .skyColor(SKY)
-                *///? }
+                //? }
                 .waterColor(WATER)
                 .build();
     }
@@ -92,10 +92,10 @@ public class BiomesProvider {
     private static BiomeSpecialEffects amethyst() {
         return new BiomeSpecialEffects.Builder()
                 //? if < 26.1.2 {
-                /*.fogColor(FOG)
+                .fogColor(FOG)
                 .waterFogColor(FOG)
                 .skyColor(SKY)
-                *///? }
+                //? }
                 .waterColor(WATER)
                 .grassColorOverride(GRASS).foliageColorOverride(FOLIAGE)
                 .build();
@@ -104,10 +104,10 @@ public class BiomesProvider {
     private static BiomeSpecialEffects flat() {
         return new BiomeSpecialEffects.Builder()
                 //? if < 26.1.2 {
-                /*.fogColor(FOG)
+                .fogColor(FOG)
                 .waterFogColor(FOG)
                 .skyColor(SKY)
-                *///? }
+                //? }
                 .waterColor(WATER)
                 .grassColorOverride(GRASS).foliageColorOverride(FOLIAGE)
                 .build();
@@ -116,10 +116,10 @@ public class BiomesProvider {
     private static BiomeSpecialEffects vanilla() {
         return new BiomeSpecialEffects.Builder()
                 //? if < 26.1.2 {
-                /*.fogColor(FOG)
+                .fogColor(FOG)
                 .waterFogColor(FOG)
                 .skyColor(SKY)
-                *///? }
+                //? }
                 .waterColor(4159204)
                 .build();
     }
@@ -146,12 +146,12 @@ public class BiomesProvider {
         for (Spawn s : data) {
             b.addSpawn(s.type.getCategory(),
                     //? if >= 26.1.2 {
-                    s.weight,
-                    //? }
+                    /*s.weight,
+                    *///? }
                     new MobSpawnSettings.SpawnerData(s.type,
                             //? if < 26.1.2 {
-                            /*s.weight,
-                            *///? }
+                            s.weight,
+                            //? }
                             s.min, s.max
                     ));
         }
@@ -172,7 +172,7 @@ public class BiomesProvider {
     }
 
     //? if <1.21.5 {
-    /*private static Biome biome(BiomeSpecialEffects effects, float temp, float downfall,
+    private static Biome biome(BiomeSpecialEffects effects, float temp, float downfall,
                                BiomeGenerationSettings gen, MobSpawnSettings mobs,
                                Optional<Music> music, float creatureSpawnProbability) {
         Biome.BiomeBuilder b = new Biome.BiomeBuilder()
@@ -186,8 +186,8 @@ public class BiomesProvider {
         });
         return b.build();
     }
-    *///?} else {
-    private static Biome biome(BiomeSpecialEffects effects, float temp, float downfall,
+    //?} else {
+    /*private static Biome biome(BiomeSpecialEffects effects, float temp, float downfall,
                                BiomeGenerationSettings gen, MobSpawnSettings mobs,
                                Optional<Music> music, float creatureSpawnProbability) {
         Biome.BiomeBuilder b = new Biome.BiomeBuilder()
@@ -204,7 +204,7 @@ public class BiomesProvider {
                 )));
         return b.build();
     }
-    //?}
+    *///?}
 
     private static List<ResourceKey<PlacedFeature>> treeWithGrass(
             ResourceKey<PlacedFeature> tree, ResourceKey<PlacedFeature> treeTop) {
@@ -313,10 +313,10 @@ public class BiomesProvider {
                         PlacedFeaturesProvider.BONEFLOWERS_TOP)),
                 spawners(new Spawn(
                         //? if >= 26.1.2 {
-                        EntityTypes.SKELETON
-                        //? } else {
-                        /*EntityType.SKELETON
-                        *///? }
+                        /*EntityTypes.SKELETON
+                        *///? } else {
+                        EntityType.SKELETON
+                        //? }
                         , 50, 1, 2))));
 
         context.register(EYE_BIRCH_FOREST, biome(

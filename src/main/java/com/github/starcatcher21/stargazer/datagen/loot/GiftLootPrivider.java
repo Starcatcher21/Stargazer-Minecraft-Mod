@@ -1,10 +1,9 @@
 /*? if fabric || neoforge {*/
-package com.github.starcatcher21.stargazer.datagen;
+package com.github.starcatcher21.stargazer.datagen.loot;
 
 import com.github.starcatcher21.stargazer.Stargazer;
 import com.github.starcatcher21.stargazer.block.register.Crops;
 import com.github.starcatcher21.stargazer.block.register.MoonBlocks;
-import com.github.starcatcher21.stargazer.item.ModItems;
 //? if fabric {
 /*import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.SimpleFabricLootTableSubProvider;
@@ -13,14 +12,14 @@ import net.minecraft.data.loot.LootTableSubProvider;
 //?}
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
@@ -40,7 +39,7 @@ public class GiftLootPrivider
 
         ResourceKey<LootTable> snifferKey = ResourceKey.create(
                 Registries.LOOT_TABLE,
-                Identifier.fromNamespaceAndPath(Stargazer.MOD_ID, "sniffer_moon")
+                ResourceLocation.fromNamespaceAndPath(Stargazer.MOD_ID, "sniffer_moon")
         );
 
         LootTable.Builder lootTableSnifferMoon = LootTable.lootTable()
