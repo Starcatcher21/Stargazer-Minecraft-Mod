@@ -26,8 +26,8 @@ import org.joml.Matrix4f;
 import java.util.EnumSet;
 
 //? if >= 26.1.2 {
-/*public class NegativeBlockEntityRenderer<T extends NegativeBlockEntity>
-        implements BlockEntityRenderer<T, NegativeBlockEntityRenderState> {
+/*public class NegativeBlockEntityRenderer
+        implements BlockEntityRenderer<NegativeBlockEntity, NegativeBlockEntityRenderState> {
 
     public NegativeBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
     }
@@ -99,7 +99,7 @@ import java.util.EnumSet;
     }
 
     @Override
-    public void extractRenderState(@NotNull T entity,
+    public void extractRenderState(@NotNull NegativeBlockEntity entity,
                                    @NotNull NegativeBlockEntityRenderState state,
                                    float f, @NotNull Vec3 vec3d,
                                    ModelFeatureRenderer.CrumblingOverlay overlay) {

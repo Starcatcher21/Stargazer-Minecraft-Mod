@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class bald2 {
     public static void CinemaInit(Tree tree) {
-        StarBlocks.COSMIC_BLOCK.listen(tree::addReplacableBlock);
+        tree.addReplacableBlock(StarBlocks.COSMIC_BLOCK.get());
         tree.addReplacableBlock(Blocks.AIR);
         for (BlockState state : tree.leave) {
             tree.addReplacableBlock(state.getBlock());

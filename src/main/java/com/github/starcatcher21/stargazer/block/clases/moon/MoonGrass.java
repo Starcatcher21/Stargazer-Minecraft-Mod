@@ -64,7 +64,7 @@ public class MoonGrass
     }
 
     private static DoublePlantBlock getLargeVariant(BlockState state) {
-        return (DoublePlantBlock) MoonBlocks.TALL_MOON_GRASS;
+        return (DoublePlantBlock) MoonBlocks.TALL_MOON_GRASS.get();
     }
 }
 

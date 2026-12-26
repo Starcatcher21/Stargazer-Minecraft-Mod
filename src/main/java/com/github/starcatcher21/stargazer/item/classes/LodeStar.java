@@ -3,7 +3,9 @@ package com.github.starcatcher21.stargazer.item.classes;
 import com.github.starcatcher21.stargazer.CustomTags;
 import com.github.starcatcher21.stargazer.block.clases.teleporter.CopperTeleporter;
 import com.github.starcatcher21.stargazer.block.clases.teleporter.RedTeleporter;
+import com.github.starcatcher21.stargazer.block.clases.teleporter.SpaceStationTeleporter;
 import com.github.starcatcher21.stargazer.block.register.RedOrbBlocks;
+import com.github.starcatcher21.stargazer.block.register.Wander;
 import com.github.starcatcher21.stargazer.mechanics.advancements.Criterias;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -34,9 +36,9 @@ public class LodeStar extends Item {
             LightningBolt lightning = new LightningBolt(
                     //? if >= 26.1.2 {
                     /*EntityTypes
-                    *///? } else {
-                    EntityType
-                    //? }
+                            *///? } else {
+                            EntityType
+                             //? }
                             .LIGHTNING_BOLT, world);
             lightning.setPosRaw(root.getX(), root.getY()+1, root.getZ());
             world.addFreshEntity(lightning);
@@ -45,7 +47,7 @@ public class LodeStar extends Item {
                 /*Criterias.COSMIC_PORTAL.listen(crit -> crit.trigger(spe));
                 *///? } else {
                 Criterias.COSMIC_PORTAL.trigger(spe);
-                //? }
+                 //? }
             }
             return InteractionResult.SUCCESS;
         }
@@ -54,12 +56,32 @@ public class LodeStar extends Item {
             LightningBolt lightning = new LightningBolt(
                     //? if >= 26.1.2 {
                     /*EntityTypes
-                    *///? } else {
-                    EntityType
-                    //? }
+                            *///? } else {
+                            EntityType
+                             //? }
                             .LIGHTNING_BOLT, world);
             lightning.setPosRaw(root.getX(), root.getY()+1, root.getZ());
             world.addFreshEntity(lightning);
+            return InteractionResult.SUCCESS;
+        }
+        if (isProperSpaceStationTeleporter(world, root)) {
+            SpaceStationTeleporter.portalPlace(world, root, false, false);
+            LightningBolt lightning = new LightningBolt(
+                    //? if >= 26.1.2 {
+                    /*EntityTypes
+                            *///? } else {
+                            EntityType
+                             //? }
+                            .LIGHTNING_BOLT, world);
+            lightning.setPosRaw(root.getX(), root.getY()+1, root.getZ());
+            world.addFreshEntity(lightning);
+            if (context.getPlayer() instanceof ServerPlayer spe) {
+                //? if >= 26.1.2 {
+                /*Criterias.COSMIC_PORTAL.listen(crit -> crit.trigger(spe));
+                *///? } else {
+                Criterias.COSMIC_PORTAL.trigger(spe);
+                 //? }
+            }
             return InteractionResult.SUCCESS;
         }
         if (world.getBlockState(root).is(CustomTags.COPPER_BLOCKS)) {
@@ -83,6 +105,7 @@ public class LodeStar extends Item {
         }
         return world.getBlockState(pos.relative(Direction.EAST, 1)).equals(RedOrbBlocks.RED_ROCK_STAIRS.get().defaultBlockState().setValue(BlockStateProperties.HORIZONTAL_FACING, Direction.WEST));
     }
+
     public static Boolean isProperTeleporter(Level world, BlockPos pos) {
         //? if >= 26.1.2 {
         /*var cut = Blocks.CUT_COPPER.weathering().unaffected();
@@ -137,4 +160,33 @@ public class LodeStar extends Item {
             return false;
         }
         return world.getBlockState(pos.relative(Direction.SOUTH, 1).relative(Direction.WEST, 1).relative(Direction.UP, 1)).getBlock().equals(cut) || world.getBlockState(pos.relative(Direction.SOUTH, 1).relative(Direction.WEST, 1).relative(Direction.UP, 1)).getBlock().equals(cut_w);
-    }}
+    }
+
+    public static Boolean isProperSpaceStationTeleporter(Level world, BlockPos pos) {
+        if (!world.getBlockState(pos).getBlock().equals(Wander.MARBLE_PILLAR.get())) {
+            return false;
+        }
+        if (!world.getBlockState(pos.relative(Direction.NORTH, 1)).getBlock().equals(Blocks.CHISELED_QUARTZ_BLOCK)) {
+            return false;
+        }
+        if (!world.getBlockState(pos.relative(Direction.SOUTH, 1)).getBlock().equals(Blocks.CHISELED_QUARTZ_BLOCK)) {
+            return false;
+        }
+        if (!world.getBlockState(pos.relative(Direction.WEST, 1)).getBlock().equals(Blocks.CHISELED_QUARTZ_BLOCK)) {
+            return false;
+        }
+        if (!world.getBlockState(pos.relative(Direction.EAST, 1)).getBlock().equals(Blocks.CHISELED_QUARTZ_BLOCK)) {
+            return false;
+        }
+        if (!world.getBlockState(pos.relative(Direction.NORTH, 1).relative(Direction.WEST, 1)).getBlock().equals(Wander.MARBLE.get())) {
+            return false;
+        }
+        if (!world.getBlockState(pos.relative(Direction.NORTH, 1).relative(Direction.EAST, 1)).getBlock().equals(Wander.MARBLE.get())) {
+            return false;
+        }
+        if (!world.getBlockState(pos.relative(Direction.SOUTH, 1).relative(Direction.WEST, 1)).getBlock().equals(Wander.MARBLE.get())) {
+            return false;
+        }
+        return world.getBlockState(pos.relative(Direction.SOUTH, 1).relative(Direction.EAST, 1)).getBlock().equals(Wander.MARBLE.get());
+    }
+}

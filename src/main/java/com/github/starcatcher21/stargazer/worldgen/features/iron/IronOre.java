@@ -32,12 +32,10 @@ public class IronOre extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        MoonBlocks.MOON_ROCK_IRON_ORE.listen(block -> {
             IRON = register("GEM");
             IRON2 = register("GEM2");
             iron1.init(IRON);
             iron2.init(IRON2);
-        });
     }
 
     @Override

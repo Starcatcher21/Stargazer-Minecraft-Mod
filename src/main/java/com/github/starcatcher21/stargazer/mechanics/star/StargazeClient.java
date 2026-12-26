@@ -1,6 +1,5 @@
 package com.github.starcatcher21.stargazer.mechanics.star;
 
-import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.Minecraft;
 
 public class StargazeClient {
@@ -15,7 +14,13 @@ public class StargazeClient {
         }
 
         if (client.player.getXRot() < -60.0 && client.player.isScoping()) {
-            NetworkManager.sendToServer(new StargazePayload());
+            //? if fabric {
+            /*net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(new StargazePayload());
+            *///? } else if >= 26.1.2 {
+            /*net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(new StargazePayload());
+            *///? } else {
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(new StargazePayload());
+            //? }
             timer = 20;
         }
     }

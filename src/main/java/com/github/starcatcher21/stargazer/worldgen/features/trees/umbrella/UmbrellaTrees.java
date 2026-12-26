@@ -36,10 +36,8 @@ public class UmbrellaTrees extends Feature<TreeConfig> {
         return tree;
     }
     public static void init() {
-        Wander.UMBRELLA_LEAVES.listen(block -> {
             umbrella = register("umbrella");
             UmbrellaTree1.init(umbrella);
-        });
     }
 
     @Override

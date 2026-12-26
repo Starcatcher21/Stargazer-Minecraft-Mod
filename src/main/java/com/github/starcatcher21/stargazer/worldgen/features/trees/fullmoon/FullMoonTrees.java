@@ -35,10 +35,8 @@ public class FullMoonTrees extends Feature<TreeConfig> {
         return tree;
     }
     public static void init() {
-        MoonBlocks.FULL_MOON_CORE.listen(block -> {
             Moon = register("Moon");
             FullMoonTree1.init(Moon);
-        });
     }
 
     @Override

@@ -2,7 +2,6 @@ package com.github.starcatcher21.stargazer.CreativeTab;
 
 import com.github.starcatcher21.stargazer.Stargazer;
 import com.github.starcatcher21.stargazer.block.ModBlock;
-import com.github.starcatcher21.stargazer.block.ModFluids;
 import com.github.starcatcher21.stargazer.block.register.*;
 import com.github.starcatcher21.stargazer.item.ModItems;
 import com.github.starcatcher21.stargazer.item.WishingStars;
@@ -413,7 +412,7 @@ public class ItemGroup {
                         output.accept(ModItems.PURE_GOLD_SWORD.get());
                         output.accept(ModItems.GRASS_SWORD.get());
                         output.accept(Crops.STARBERRY.get());
-                        output.accept(ModFluids.DREAM_BUCKET.get());
+//                        output.accept(ModFluids.DREAM_BUCKET.get());
                         output.accept(ModItems.SOL_CRYSTAL.get());
                         output.accept(Wander.CRYOSTONE.get());
                         output.accept(Wander.COBBLED_CRYOSTONE.get());
@@ -426,6 +425,8 @@ public class ItemGroup {
                         output.accept(Wander.MARBLE_BRICKS_STAIRS.get());
                         output.accept(Wander.MARBLE_BRICKS_WALL.get());
                         output.accept(Wander.MARBLE_PILLAR.get());
+                        output.accept(SpaceStation.METAL_CASING.get());
+                        output.accept(SpaceStation.METAL_PANEL.get());
                     })
     ));
 

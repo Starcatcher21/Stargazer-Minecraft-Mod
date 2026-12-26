@@ -32,8 +32,9 @@ import net.minecraft.client.resources.model.BakedModel;
 //? }
 
 public class GraveRenderer implements BlockEntityRenderer<GraveEntity
-        //? if >= 26.1.2
-        //, GraveRenderState
+        //? if >= 26.1.2 {
+        /*, GraveRenderState
+        *///? }
         > {
 
     //? if < 26.1.2 {

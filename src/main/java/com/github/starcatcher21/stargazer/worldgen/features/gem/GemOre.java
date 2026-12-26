@@ -32,12 +32,10 @@ public class GemOre extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        RedOrbBlocks.CRYSTALLED_RED_ROCK.listen(block -> {
             GEM = register("Gem1");
             GEM2 = register("Gem2");
             gem1.init(GEM);
             gem2.init(GEM2);
-        });
     }
 
     @Override

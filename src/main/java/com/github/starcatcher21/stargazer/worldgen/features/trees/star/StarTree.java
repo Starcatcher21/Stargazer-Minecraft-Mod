@@ -171,7 +171,7 @@ public class StarTree {
     }
 
     public static void init(Tree tree, int HEIGHT) {
-        StarBlocks.COSMIC_BLOCK.listen(tree::addReplacableBlock);
+        tree.addReplacableBlock(StarBlocks.COSMIC_BLOCK.get());
         tree.addReplacableBlock(Blocks.AIR);
         for (BlockState state : tree.leave) {
             tree.addReplacableBlock(state.getBlock());

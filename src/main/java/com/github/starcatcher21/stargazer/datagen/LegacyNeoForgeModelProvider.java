@@ -3,7 +3,6 @@ package com.github.starcatcher21.stargazer.datagen;
 
 import com.github.starcatcher21.stargazer.Stargazer;
 import com.github.starcatcher21.stargazer.block.ModBlock;
-import com.github.starcatcher21.stargazer.block.ModFluids;
 import com.github.starcatcher21.stargazer.block.clases.StarBerryBushBlock;
 import com.github.starcatcher21.stargazer.block.clases.energy.cables.YellowCable;
 import com.github.starcatcher21.stargazer.block.clases.moon.plants.MoonCrop;
@@ -129,6 +128,8 @@ public final class LegacyNeoForgeModelProvider extends BlockStateProvider {
         cubeWithItem(RedOrbBlocks.CRYSTALLED_RED_ROCK.get());
         cubeWithItem(Wander.CRYOSTONE.get());
         cubeWithItem(Wander.COBBLED_CRYOSTONE.get());
+        cubeWithItem(SpaceStation.METAL_CASING.get());
+        cubeWithItem(SpaceStation.METAL_PANEL.get());
 
         // ---------------- Item models for source blockstates ----------------
         blockItem(EyeBloodBlocks.EYE_LOG.get(), "closed_eye_log");
@@ -420,7 +421,6 @@ public final class LegacyNeoForgeModelProvider extends BlockStateProvider {
         flatItem(ModItems.MASK_OF_SOL.get());
         flatItem(Crops.STARBERRY.get());
         flatItem(ModItems.SOL_CRYSTAL.get());
-        flatItem(ModFluids.DREAM_BUCKET.get());
         // Spawn eggs
         flatItem(ModItems.GHOST_SPAWN_EGG.get());
         flatItem(ModItems.AMETHYST_TURTLE_SPAWN_EGG.get());

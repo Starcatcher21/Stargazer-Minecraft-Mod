@@ -5,9 +5,23 @@ import com.github.starcatcher21.stargazer.mechanics.dash.DashServer;
 import com.github.starcatcher21.stargazer.mechanics.star.StargazePayload;
 import com.github.starcatcher21.stargazer.mechanics.star.StargazeServer;
 import com.github.starcatcher21.stargazer.network.MoonRulePayload;
-import dev.architectury.networking.NetworkManager;
 import net.minecraft.server.level.ServerPlayer;
 
+//? if fabric {
+/*import net.fabricmc.api.EnvType;
+import net.fabricmc.loader.api.FabricLoader;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+*///? } else {
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+//? }
+
+//? if neoforge {
+@EventBusSubscriber(modid = Stargazer.MOD_ID)
+//? }
 public class StargazerNetworking {
     private static boolean cachedMoonRule = true;
 
@@ -16,28 +30,37 @@ public class StargazerNetworking {
     }
 
     public static void registerPackets() {
-        NetworkManager.registerReceiver(NetworkManager.Side.C2S, StargazePayload.TYPE, StargazePayload.STREAM_CODEC, (payload, context) -> {
-            context.queue(() -> {
-                StargazeServer.handleStarCatchRequest((ServerPlayer) context.getPlayer());
-            });
-        });
+        //? if fabric {
+        /*PayloadTypeRegistry.serverboundPlay().register(StargazePayload.TYPE, StargazePayload.STREAM_CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(DashPayload.TYPE, DashPayload.STREAM_CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(MoonRulePayload.TYPE, MoonRulePayload.STREAM_CODEC);
+        ServerPlayNetworking.registerGlobalReceiver(StargazePayload.TYPE, (payload, context) ->
+                StargazeServer.handleStarCatchRequest(context.player()));
+        ServerPlayNetworking.registerGlobalReceiver(DashPayload.TYPE, (payload, context) ->
+                DashServer.handleDashRequest(context.player()));
+        if (FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
+            registerFabricClientReceiver();
+        }
+        Stargazer.LOGGER.info("Stargazer packets registered");
+        *///? }
+    }
 
-        NetworkManager.registerReceiver(NetworkManager.Side.C2S, DashPayload.TYPE, DashPayload.STREAM_CODEC, (payload, context) -> {
-            context.queue(() -> {
-                DashServer.handleDashRequest((ServerPlayer) context.getPlayer());
-            });
-        });
-
-        NetworkManager.registerReceiver(
-                NetworkManager.Side.S2C,
-                MoonRulePayload.TYPE,
-                MoonRulePayload.STREAM_CODEC,
-                StargazerNetworking::handleMoonRule
-        );
-
+    //? if fabric {
+    /*private static void registerFabricClientReceiver() {
+        ClientPlayNetworking.registerGlobalReceiver(MoonRulePayload.TYPE, (payload, context) ->
+                cachedMoonRule = payload.moonRuleEnabled());
+    }
+    *///? } else {
+    @SubscribeEvent
+    public static void registerNativePackets(RegisterPayloadHandlersEvent event) {
+        var registrar = event.registrar("1").optional();
+        registrar.playToServer(StargazePayload.TYPE, StargazePayload.STREAM_CODEC, (payload, context) ->
+                StargazeServer.handleStarCatchRequest((ServerPlayer) context.player()));
+        registrar.playToServer(DashPayload.TYPE, DashPayload.STREAM_CODEC, (payload, context) ->
+                DashServer.handleDashRequest((ServerPlayer) context.player()));
+        registrar.playToClient(MoonRulePayload.TYPE, MoonRulePayload.STREAM_CODEC, (payload, context) ->
+                cachedMoonRule = payload.moonRuleEnabled());
         Stargazer.LOGGER.info("Stargazer packets registered");
     }
-    private static void handleMoonRule(MoonRulePayload payload, NetworkManager.PacketContext context) {
-        context.queue(() -> cachedMoonRule = payload.moonRuleEnabled());
-    }
+    //? }
 }

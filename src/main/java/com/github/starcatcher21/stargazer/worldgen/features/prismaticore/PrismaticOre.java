@@ -37,7 +37,6 @@ public class PrismaticOre extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        MoonBlocks.PRISMATIC_ORE.listen(block ->{
             PRISMSTARDEBRIE = register("PRISM_STAR_DEBRIE");
             PRISMSTARDEMERALD = register("PRISM_STAR_EMERALD");
             PRISMSTARDEMERALD2 = register("PRISM_STAR_EMERALD2");
@@ -56,7 +55,6 @@ public class PrismaticOre extends Feature<TreeConfig> {
             Prismatic1.init(PRISMSTARDLAPIS2, Blocks.LAPIS_BLOCK.defaultBlockState());
             Prismatic1.init(PRISMSTARROCK, MoonBlocks.MOON_ROCK.get().defaultBlockState());
             Prismatic1.init(PRISMSTARROCK2, MoonBlocks.MOON_ROCK.get().defaultBlockState());
-        });
     }
 
     @Override

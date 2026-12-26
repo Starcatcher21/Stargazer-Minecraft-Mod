@@ -109,6 +109,10 @@ public class StarDisplayRenderer extends GeoBlockRenderer<StarDisplayEntity> {
         super(model);
     }
 
+    public StarDisplayRenderer(StarDisplayModel starDisplayModel) {
+        super(starDisplayModel);
+    }
+
     @Override
     public void render(StarDisplayEntity animatable, float partialTick,
                        PoseStack matrices, MultiBufferSource bufferSource, int packedLight, int packedOverlay) {

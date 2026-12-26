@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class CurveTree {
     public static void init(Tree tree, Direction stRot, Boolean stLR, Direction ntRot, int ntOff, Boolean ntLR, Boolean stELR, Boolean ntELR) {
-        StarBlocks.COSMIC_BLOCK.listen(tree::addReplacableBlock);
+        tree.addReplacableBlock(StarBlocks.COSMIC_BLOCK.get());
         tree.addReplacableBlock(Blocks.AIR);
         for (BlockState state : tree.leave) {
             tree.addReplacableBlock(state.getBlock());

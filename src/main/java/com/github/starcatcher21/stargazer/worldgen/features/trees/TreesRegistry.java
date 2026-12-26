@@ -4,6 +4,7 @@ import com.github.starcatcher21.stargazer.worldgen.features.chess.ChessTrees;
 import com.github.starcatcher21.stargazer.worldgen.features.blackstone_pillars.BlackStonePillars;
 import com.github.starcatcher21.stargazer.worldgen.features.gem.GemOre;
 import com.github.starcatcher21.stargazer.worldgen.features.iron.IronOre;
+import com.github.starcatcher21.stargazer.worldgen.features.marble.marbleOre;
 import com.github.starcatcher21.stargazer.worldgen.features.trees.bones.BoneTrees;
 import com.github.starcatcher21.stargazer.worldgen.features.trees.bubbles.Bubbles;
 import com.github.starcatcher21.stargazer.worldgen.features.crystals.CrystalOre;
@@ -53,5 +54,6 @@ public class TreesRegistry {
         UmbrellaTrees.init();
         FuzzyTrees.init();
         GemOre.init();
+        marbleOre.init();
     }
 }

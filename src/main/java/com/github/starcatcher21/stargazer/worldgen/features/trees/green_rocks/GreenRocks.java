@@ -37,7 +37,6 @@ public class GreenRocks extends Feature<TreeConfig> {
         return tree;
     }
     public static void init() {
-        RedOrbBlocks.GREEN_ROCK.listen(block -> {
             ROCK1 = register("Rock1");
             ROCK2 = register("Rock2");
             ROCK3 = register("Rock3");
@@ -48,7 +47,6 @@ public class GreenRocks extends Feature<TreeConfig> {
             Rock3.init(ROCK3);
             Rock4.init(ROCK4);
             Rock5.init(ROCK5);
-        });
     }
 
     @Override

@@ -34,10 +34,8 @@ public class FuzzyTrees extends Feature<TreeConfig> {
         return tree;
     }
     public static void init() {
-        MoonBlocks.FUZZY_LEAVES.listen(block -> {
             FUZZY = register("fuzzy");
             FuzzyTree1.init(FUZZY);
-        });
     }
 
     @Override

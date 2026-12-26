@@ -5,7 +5,6 @@ import com.github.starcatcher21.stargazer.Stargazer;
 import com.github.starcatcher21.stargazer.CreativeTab.ItemGroup;
 import com.github.starcatcher21.stargazer.StargazerAttributes;
 import com.github.starcatcher21.stargazer.block.ModBlock;
-import com.github.starcatcher21.stargazer.block.ModFluids;
 import com.github.starcatcher21.stargazer.block.clases.MoonWelder;
 import com.github.starcatcher21.stargazer.block.clases.StarBerryBushBlock;
 import com.github.starcatcher21.stargazer.block.clases.energy.generators.StarGenerator;
@@ -125,7 +124,6 @@ public class ModEngLangProvider
     *///?}
 
     private static void populateTranslations(TranslationSink translationBuilder) {
-        translationBuilder.add(ModFluids.DREAM_BUCKET.get(), "Bucket of Dream");
         translationBuilder.add("fluid.stargazer.dream", "Dream");
         translationBuilder.add(Wander.CRYOSTONE.get(), "Cryostone");
         translationBuilder.add(Wander.COBBLED_CRYOSTONE.get(), "Cobbled Cryostone");
@@ -601,6 +599,8 @@ public class ModEngLangProvider
         translationBuilder.add(Wander.MARBLE_SLAB.get(), "Marble Slab");
         translationBuilder.add(Wander.MARBLE_WALL.get(), "Marble Wall");
         translationBuilder.add(Wander.MARBLE_PILLAR.get(), "Marble Pillar");
+        translationBuilder.add(SpaceStation.METAL_CASING.get(), "Metal Casing");
+        translationBuilder.add(SpaceStation.METAL_PANEL.get(), "Metal Panel");
     }
 
     private static String potionTranslationName(Object potion) {

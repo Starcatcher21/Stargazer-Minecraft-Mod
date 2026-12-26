@@ -25,16 +25,16 @@ public class ThrowableStarEntity extends ThrowableItemProjectile {
     }
 
     public ThrowableStarEntity(Level world, LivingEntity owner, ItemStack stack) {
-        super((EntityType<? extends ThrowableItemProjectile>) EntityRegistry.THROWABLE_STAR_ENTITY, owner, world/*? if >= 26.1.2 { *//*, stack*//*? } */ );
+        super((EntityType<? extends ThrowableItemProjectile>) EntityRegistry.THROWABLE_STAR_ENTITY.get(), owner, world/*? if >= 26.1.2 { *//*, stack*//*? } */ );
     }
 
     public ThrowableStarEntity(Level world, double x, double y, double z, ItemStack stack) {
-        super((EntityType<? extends ThrowableItemProjectile>) EntityRegistry.THROWABLE_STAR_ENTITY, x, y, z, world/*? if >= 26.1.2 { *//*, stack*//*? } */ );
+        super((EntityType<? extends ThrowableItemProjectile>) EntityRegistry.THROWABLE_STAR_ENTITY.get(), x, y, z, world/*? if >= 26.1.2 { *//*, stack*//*? } */ );
     }
 
     private ParticleOptions getParticleParameters() {
         ItemStack itemStack = this.getItem();
-        return (ParticleOptions) Particles.STAR;
+        return (ParticleOptions) Particles.STAR.get();
     }
 
     @Override

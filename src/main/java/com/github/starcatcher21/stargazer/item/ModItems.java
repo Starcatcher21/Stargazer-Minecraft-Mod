@@ -8,10 +8,12 @@ import com.github.starcatcher21.stargazer.entity.EntityRegistry;
 import com.github.starcatcher21.stargazer.item.armor.ArmorMaterial;
 import com.github.starcatcher21.stargazer.item.classes.*;
 import com.github.starcatcher21.stargazer.item.classes.SwordItem;
-import com.github.starcatcher21.starlib.blockitems.ItemRegistry;
+import com.github.starcatcher21.starlib.registries.ItemRegistry;
+import com.github.starcatcher21.starlib.registries.Registration;
+import com.github.starcatcher21.starlib.registries.RegistryEntry;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -37,41 +39,42 @@ import net.minecraft.world.item.Tiers;
 //? }
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+//? if neoforge {
+import net.neoforged.bus.api.IEventBus;
+//? }
+
 import java.util.List;
 
-import dev.architectury.registry.registries.DeferredRegister;
-import dev.architectury.registry.registries.RegistrySupplier;
-
 public final class ModItems {
-    public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(Stargazer.MOD_ID, Registries.ITEM);
+    public static final Registration<Item> ITEMS = new Registration<Item>(Stargazer.MOD_ID, BuiltInRegistries.ITEM);
     public static final ItemRegistry ITEMS_REGISTRY = new ItemRegistry(Stargazer.MOD_ID, ITEMS);
 
-    public static final RegistrySupplier<Item> STARDUST = ITEMS_REGISTRY.register("stardust", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> RED_GEM = ITEMS_REGISTRY.register("red_gem", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> GREEN_GEM = ITEMS_REGISTRY.register("green_gem", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> PURPLE_GEM = ITEMS_REGISTRY.register("purple_gem", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> FULL_MOON_DUST = ITEMS_REGISTRY.register("full_moon_dust", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> AMETHYST_DUST = ITEMS_REGISTRY.register("amethyst_dust", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> PURE_AMETHYST_DUST = ITEMS_REGISTRY.register("pure_amethyst_dust", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> PURE_AMETHYST_INGOT = ITEMS_REGISTRY.register("pure_amethyst_ingot", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> MOON_GLASS_SHARD = ITEMS_REGISTRY.register("moon_glass_shard", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> PRISMATIC_SHARD = ITEMS_REGISTRY.register("prismatic_shard", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> PRISMATIC_INGOT = ITEMS_REGISTRY.register("prismatic_ingot", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> END_STAR = ITEMS_REGISTRY.register("end_star", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> YELLOW_STAR = ITEMS_REGISTRY.register("yellow_star", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> SUN_ENRICHED_YELLOW_STAR = ITEMS_REGISTRY.register("sun_enriched_yellow_star", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> WINGED_STAR = ITEMS_REGISTRY.register("winged_star", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> RED_STAR = ITEMS_REGISTRY.register("red_star", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> BLUE_STAR = ITEMS_REGISTRY.register("blue_star", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> PURPLE_STAR = ITEMS_REGISTRY.register("purple_star", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> DREAM_STAR = ITEMS_REGISTRY.register("dream_star", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> LODESTAR = ITEMS_REGISTRY.register("lodestar", LodeStar::new, new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(1));
-    public static final RegistrySupplier<Item> DARKSTAR = ITEMS_REGISTRY.register("darkstar", DarkStar::new, new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(1));
-    public static final RegistrySupplier<Item> GEODE_FRUIT = ITEMS_REGISTRY.register("geode_fruit", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> GEM_FRAGMENTS = ITEMS_REGISTRY.register("gem_fragments", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> SOL_CRYSTAL = ITEMS_REGISTRY.register("sol_crystal", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> STARDUST = ITEMS_REGISTRY.register("stardust", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> RED_GEM = ITEMS_REGISTRY.register("red_gem", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> GREEN_GEM = ITEMS_REGISTRY.register("green_gem", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> PURPLE_GEM = ITEMS_REGISTRY.register("purple_gem", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> FULL_MOON_DUST = ITEMS_REGISTRY.register("full_moon_dust", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> AMETHYST_DUST = ITEMS_REGISTRY.register("amethyst_dust", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> PURE_AMETHYST_DUST = ITEMS_REGISTRY.register("pure_amethyst_dust", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> PURE_AMETHYST_INGOT = ITEMS_REGISTRY.register("pure_amethyst_ingot", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> MOON_GLASS_SHARD = ITEMS_REGISTRY.register("moon_glass_shard", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> PRISMATIC_SHARD = ITEMS_REGISTRY.register("prismatic_shard", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> PRISMATIC_INGOT = ITEMS_REGISTRY.register("prismatic_ingot", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> END_STAR = ITEMS_REGISTRY.register("end_star", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> YELLOW_STAR = ITEMS_REGISTRY.register("yellow_star", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> SUN_ENRICHED_YELLOW_STAR = ITEMS_REGISTRY.register("sun_enriched_yellow_star", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> WINGED_STAR = ITEMS_REGISTRY.register("winged_star", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> RED_STAR = ITEMS_REGISTRY.register("red_star", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> BLUE_STAR = ITEMS_REGISTRY.register("blue_star", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> PURPLE_STAR = ITEMS_REGISTRY.register("purple_star", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> DREAM_STAR = ITEMS_REGISTRY.register("dream_star", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> LODESTAR = ITEMS_REGISTRY.register("lodestar", LodeStar::new, new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(1));
+    public static final RegistryEntry<Item> DARKSTAR = ITEMS_REGISTRY.register("darkstar", DarkStar::new, new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(1));
+    public static final RegistryEntry<Item> GEODE_FRUIT = ITEMS_REGISTRY.register("geode_fruit", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> GEM_FRAGMENTS = ITEMS_REGISTRY.register("gem_fragments", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> SOL_CRYSTAL = ITEMS_REGISTRY.register("sol_crystal", Item::new, new Item.Properties());
 
-    public static final RegistrySupplier<Item> DEMONIC_SWORD = ITEMS_REGISTRY.register("demonic_sword", SwordItem::new, new Item.Properties()
+    public static final RegistryEntry<Item> DEMONIC_SWORD = ITEMS_REGISTRY.register("demonic_sword", SwordItem::new, new Item.Properties()
             .rarity(Rarity.EPIC).stacksTo(1)
             .attributes(
                     ItemAttributeModifiers.builder()
@@ -100,7 +103,7 @@ public final class ModItems {
                                     EquipmentSlotGroup.MAINHAND).build()
             )
     );
-    public static final RegistrySupplier<Item> PURE_GOLD_SWORD = ITEMS_REGISTRY.register("pure_gold_sword", PureGoldSword::new, new Item.Properties()
+    public static final RegistryEntry<Item> PURE_GOLD_SWORD = ITEMS_REGISTRY.register("pure_gold_sword", PureGoldSword::new, new Item.Properties()
             .rarity(Rarity.EPIC).stacksTo(1)
             .attributes(
                     ItemAttributeModifiers.builder()
@@ -121,7 +124,7 @@ public final class ModItems {
             )
     );
 
-    public static final RegistrySupplier<Item> GRASS_SWORD = ITEMS_REGISTRY.register("grass_sword", SwordItem::new, new Item.Properties()
+    public static final RegistryEntry<Item> GRASS_SWORD = ITEMS_REGISTRY.register("grass_sword", SwordItem::new, new Item.Properties()
             .rarity(Rarity.EPIC).stacksTo(1)
             .attributes(
                     ItemAttributeModifiers.builder()
@@ -143,27 +146,27 @@ public final class ModItems {
     );
 
     //? if <= 1.21.1 {
-    public static final RegistrySupplier<Item> GHOST_SPAWN_EGG = ITEMS_REGISTRY.register("ghost_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.GHOST_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
-    public static final RegistrySupplier<Item> EYE_BAT_SPAWN_EGG = ITEMS_REGISTRY.register("eye_bat_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.EYE_BAT_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
-    public static final RegistrySupplier<Item> AMETHYST_TURTLE_SPAWN_EGG = ITEMS_REGISTRY.register("amethyst_turtle_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.AMETHYST_TURTLE_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
-    public static final RegistrySupplier<Item> ROOK_SPAWN_EGG = ITEMS_REGISTRY.register("rook_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.ROOK_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
-    public static final RegistrySupplier<Item> BLACK_ROOK_SPAWN_EGG = ITEMS_REGISTRY.register("black_rook_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.BLACK_ROOK_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
-    public static final RegistrySupplier<Item> SCRUBY_SPAWN_EGG = ITEMS_REGISTRY.register("scruby_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.SCRUBY_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
-    public static final RegistrySupplier<Item> BLACK_FOX_SPAWN_EGG = ITEMS_REGISTRY.register("black_fox_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.BLACK_FOX_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
+    public static final RegistryEntry<Item> GHOST_SPAWN_EGG = ITEMS_REGISTRY.register("ghost_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.GHOST_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
+    public static final RegistryEntry<Item> EYE_BAT_SPAWN_EGG = ITEMS_REGISTRY.register("eye_bat_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.EYE_BAT_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
+    public static final RegistryEntry<Item> AMETHYST_TURTLE_SPAWN_EGG = ITEMS_REGISTRY.register("amethyst_turtle_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.AMETHYST_TURTLE_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
+    public static final RegistryEntry<Item> ROOK_SPAWN_EGG = ITEMS_REGISTRY.register("rook_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.ROOK_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
+    public static final RegistryEntry<Item> BLACK_ROOK_SPAWN_EGG = ITEMS_REGISTRY.register("black_rook_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.BLACK_ROOK_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
+    public static final RegistryEntry<Item> SCRUBY_SPAWN_EGG = ITEMS_REGISTRY.register("scruby_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.SCRUBY_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
+    public static final RegistryEntry<Item> BLACK_FOX_SPAWN_EGG = ITEMS_REGISTRY.register("black_fox_spawn_egg", properties -> new SpawnEggItem(EntityRegistry.BLACK_FOX_ENTITY.get(), 0xffffff, 0xffffff, properties), new Item.Properties());
     //? } else {
-    /*public static final RegistrySupplier<Item> GHOST_SPAWN_EGG = ITEMS_REGISTRY.register("ghost_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.GHOST_ENTITY.get())), new Item.Properties());
-    public static final RegistrySupplier<Item> EYE_BAT_SPAWN_EGG = ITEMS_REGISTRY.register("eye_bat_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.EYE_BAT_ENTITY.get())), new Item.Properties());
-    public static final RegistrySupplier<Item> AMETHYST_TURTLE_SPAWN_EGG = ITEMS_REGISTRY.register("amethyst_turtle_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.AMETHYST_TURTLE_ENTITY.get())), new Item.Properties());
-    public static final RegistrySupplier<Item> ROOK_SPAWN_EGG = ITEMS_REGISTRY.register("rook_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.ROOK_ENTITY.get())), new Item.Properties());
-    public static final RegistrySupplier<Item> BLACK_ROOK_SPAWN_EGG = ITEMS_REGISTRY.register("black_rook_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.BLACK_ROOK_ENTITY.get())), new Item.Properties());
-    public static final RegistrySupplier<Item> SCRUBY_SPAWN_EGG = ITEMS_REGISTRY.register("scruby_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.SCRUBY_ENTITY.get())), new Item.Properties());
-    public static final RegistrySupplier<Item> BLACK_FOX_SPAWN_EGG = ITEMS_REGISTRY.register("black_fox_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.BLACK_FOX_ENTITY.get())), new Item.Properties());
+    /*public static final RegistryEntry<Item> GHOST_SPAWN_EGG = ITEMS_REGISTRY.register("ghost_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.GHOST_ENTITY.get())), new Item.Properties());
+    public static final RegistryEntry<Item> EYE_BAT_SPAWN_EGG = ITEMS_REGISTRY.register("eye_bat_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.EYE_BAT_ENTITY.get())), new Item.Properties());
+    public static final RegistryEntry<Item> AMETHYST_TURTLE_SPAWN_EGG = ITEMS_REGISTRY.register("amethyst_turtle_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.AMETHYST_TURTLE_ENTITY.get())), new Item.Properties());
+    public static final RegistryEntry<Item> ROOK_SPAWN_EGG = ITEMS_REGISTRY.register("rook_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.ROOK_ENTITY.get())), new Item.Properties());
+    public static final RegistryEntry<Item> BLACK_ROOK_SPAWN_EGG = ITEMS_REGISTRY.register("black_rook_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.BLACK_ROOK_ENTITY.get())), new Item.Properties());
+    public static final RegistryEntry<Item> SCRUBY_SPAWN_EGG = ITEMS_REGISTRY.register("scruby_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.SCRUBY_ENTITY.get())), new Item.Properties());
+    public static final RegistryEntry<Item> BLACK_FOX_SPAWN_EGG = ITEMS_REGISTRY.register("black_fox_spawn_egg", properties -> new SpawnEggItem(properties.spawnEgg(EntityRegistry.BLACK_FOX_ENTITY.get())), new Item.Properties());
     *///? }
 
-    public static final RegistrySupplier<Item> DEAD_EYE_BAT = ITEMS_REGISTRY.register("dead_eye_bat", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> LIVING_EYE = ITEMS_REGISTRY.register("living_eye", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> DEAD_EYE_BAT = ITEMS_REGISTRY.register("dead_eye_bat", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> LIVING_EYE = ITEMS_REGISTRY.register("living_eye", Item::new, new Item.Properties());
 
-    public static final RegistrySupplier<Item> COOKED_GEODE_FRUIT = ITEMS_REGISTRY.register("cooked_geode_fruit", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> COOKED_GEODE_FRUIT = ITEMS_REGISTRY.register("cooked_geode_fruit", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(8, 4, true))
@@ -172,7 +175,7 @@ public final class ModItems {
             //? }
     );
 
-    public static final RegistrySupplier<Item> FULL_COOKED_GEODE_FRUIT = ITEMS_REGISTRY.register("full_cooked_geode_fruit", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> FULL_COOKED_GEODE_FRUIT = ITEMS_REGISTRY.register("full_cooked_geode_fruit", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(14, 20, true),
@@ -185,7 +188,7 @@ public final class ModItems {
 
                                         @Override
                                         public boolean apply(Level world, ItemStack stack, LivingEntity user) {
-                                            user.addEffect(new MobEffectInstance(StatusEffects.getHolder(StatusEffects.COSMO.get()), 1200));
+                                            user.addEffect(new MobEffectInstance(StatusEffects.STATUS_EFFECTS_REGISTRY.getHolder(StatusEffects.COSMO.get()), 1200));
                                             user.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 2));
                                             return true;
                                         }
@@ -194,14 +197,14 @@ public final class ModItems {
                     )
                     *///?} else {
                     .food(new FoodProperties.Builder().nutrition(14).saturationModifier(20.0f).alwaysEdible()
-                            .effect(() -> new MobEffectInstance(StatusEffects.getHolder(StatusEffects.COSMO.get()), 1200), 1.0f)
+                            .effect(() -> new MobEffectInstance(StatusEffects.STATUS_EFFECTS_REGISTRY.getHolder(StatusEffects.COSMO.get()), 1200), 1.0f)
                             .effect(() -> new MobEffectInstance(MobEffects.ABSORPTION, 1200, 2), 1.0f)
                             .build()
                     )
             //? }
     );
 
-    public static final RegistrySupplier<Item> BLACK_COOKED_GEODE_FRUIT = ITEMS_REGISTRY.register("black_cooked_geode_fruit", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> BLACK_COOKED_GEODE_FRUIT = ITEMS_REGISTRY.register("black_cooked_geode_fruit", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(4, 0, true),
@@ -230,7 +233,7 @@ public final class ModItems {
             //? }
     );
 
-    public static final RegistrySupplier<Item> GUMMY_FISH = ITEMS_REGISTRY.register("gummy_fish", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> GUMMY_FISH = ITEMS_REGISTRY.register("gummy_fish", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(1, 2, false))
@@ -238,7 +241,7 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(1).saturationModifier(2.0f).build())
             //? }
     );
-    public static final RegistrySupplier<Item> GUMMY_WORM = ITEMS_REGISTRY.register("gummy_worm", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> GUMMY_WORM = ITEMS_REGISTRY.register("gummy_worm", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(1, 2, false))
@@ -246,7 +249,7 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(1).saturationModifier(2.0f).build())
             //? }
     );
-    public static final RegistrySupplier<Item> COSMO_FISH = ITEMS_REGISTRY.register("cosmo_fish", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> COSMO_FISH = ITEMS_REGISTRY.register("cosmo_fish", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(3, 6, false),
@@ -255,7 +258,7 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(3).saturationModifier(6.0f).build())
             //? }
     );
-    public static final RegistrySupplier<Item> ENDER_FISH = ITEMS_REGISTRY.register("ender_fish", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> ENDER_FISH = ITEMS_REGISTRY.register("ender_fish", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(3, 6, false),
@@ -264,7 +267,7 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(3).saturationModifier(6.0f).build())
             //? }
     );
-    public static final RegistrySupplier<Item> GOLDEN_CRUCIAN = ITEMS_REGISTRY.register("golden_crucian", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> GOLDEN_CRUCIAN = ITEMS_REGISTRY.register("golden_crucian", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(2, 4, false))
@@ -272,7 +275,7 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(2).saturationModifier(4.0f).build())
             //? }
     );
-    public static final RegistrySupplier<Item> MOON_COOKIE = ITEMS_REGISTRY.register("moon_cookie", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> MOON_COOKIE = ITEMS_REGISTRY.register("moon_cookie", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(1, 2, true))
@@ -280,7 +283,7 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(1).saturationModifier(2.0f).alwaysEdible().build())
             //? }
     );
-    public static final RegistrySupplier<Item> STAR_COOKIE = ITEMS_REGISTRY.register("star_cookie", Item::new, new Item.Properties()
+    public static final RegistryEntry<Item> STAR_COOKIE = ITEMS_REGISTRY.register("star_cookie", Item::new, new Item.Properties()
                     //? if >= 26.1.2 {
                     
                     /*.food(new FoodProperties(1, 2, true))
@@ -288,7 +291,7 @@ public final class ModItems {
                     .food(new FoodProperties.Builder().nutrition(1).saturationModifier(2.0f).alwaysEdible().build())
             //? }
     );
-    public static final RegistrySupplier<Item> SPACE_JAM = ITEMS_REGISTRY.register("space_jam",
+    public static final RegistryEntry<Item> SPACE_JAM = ITEMS_REGISTRY.register("space_jam",
             //? if < 26.1.2 {
             HoneyBottleItem::new,
             //? } else {
@@ -303,12 +306,12 @@ public final class ModItems {
              //? }
             .craftRemainder(Items.GLASS_BOTTLE)
     );
-    public static final RegistrySupplier<Item> ECTOPLASM = ITEMS_REGISTRY.register("ectoplasm", Item::new, new Item.Properties().stacksTo(16));
-    public static final RegistrySupplier<Item> COOLER_ECTOPLASM = ITEMS_REGISTRY.register("cooler_ectoplasm", Item::new, new Item.Properties().stacksTo(16));
-    public static final RegistrySupplier<Item> WHITE_BRICK = ITEMS_REGISTRY.register("white_brick", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> BLACK_BRICK = ITEMS_REGISTRY.register("black_brick", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> ECTOPLASM = ITEMS_REGISTRY.register("ectoplasm", Item::new, new Item.Properties().stacksTo(16));
+    public static final RegistryEntry<Item> COOLER_ECTOPLASM = ITEMS_REGISTRY.register("cooler_ectoplasm", Item::new, new Item.Properties().stacksTo(16));
+    public static final RegistryEntry<Item> WHITE_BRICK = ITEMS_REGISTRY.register("white_brick", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> BLACK_BRICK = ITEMS_REGISTRY.register("black_brick", Item::new, new Item.Properties());
 
-    public static final RegistrySupplier<Item> STAR_HAMMER = ITEMS_REGISTRY.register("star_hammer", Item::new, repairable(star_hammer(
+    public static final RegistryEntry<Item> STAR_HAMMER = ITEMS_REGISTRY.register("star_hammer", Item::new, repairable(star_hammer(
             //? if >= 26.1.2 {
             /*ToolMaterial.WOOD
             *///?} else {
@@ -316,20 +319,20 @@ public final class ModItems {
             //? }
             , 1.0f, 1.0f), CustomTags.STARDUST).stacksTo(1).durability(500));
 
-    public static final RegistrySupplier<Item> THROWABLE_STAR = ITEMS_REGISTRY.register("throwable_star", ThrowableStar::new, new Item.Properties().stacksTo(16));
+    public static final RegistryEntry<Item> THROWABLE_STAR = ITEMS_REGISTRY.register("throwable_star", ThrowableStar::new, new Item.Properties().stacksTo(16));
 
-    public static final RegistrySupplier<Item> STAR_BANNER_PATTERN = ITEMS_REGISTRY.register("star_banner_pattern", Item::new, new Item.Properties().stacksTo(1));
+    public static final RegistryEntry<Item> STAR_BANNER_PATTERN = ITEMS_REGISTRY.register("star_banner_pattern", Item::new, new Item.Properties().stacksTo(1));
 
-    public static final RegistrySupplier<Item> LUCKY_COMET = ITEMS_REGISTRY.register("lucky_comet", LuckyComet::new, new Item.Properties());
-    public static final RegistrySupplier<Item> COMET_FRAGMENT = ITEMS_REGISTRY.register("comet_fragment", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> AURORA_FRAGMENT = ITEMS_REGISTRY.register("aurora_fragment", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> STAR_BOOK = ITEMS_REGISTRY.register("star_book", StarBook::new, new Item.Properties());
-    public static final RegistrySupplier<Item> IRON_DUST = ITEMS_REGISTRY.register("iron_dust", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> GOLD_DUST = ITEMS_REGISTRY.register("gold_dust", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> COPPER_DUST = ITEMS_REGISTRY.register("copper_dust", Item::new, new Item.Properties());
-    public static final RegistrySupplier<Item> SUPERNOVA = ITEMS_REGISTRY.register("supernova", Item::new, new Item.Properties().stacksTo(16));
+    public static final RegistryEntry<Item> LUCKY_COMET = ITEMS_REGISTRY.register("lucky_comet", LuckyComet::new, new Item.Properties());
+    public static final RegistryEntry<Item> COMET_FRAGMENT = ITEMS_REGISTRY.register("comet_fragment", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> AURORA_FRAGMENT = ITEMS_REGISTRY.register("aurora_fragment", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> STAR_BOOK = ITEMS_REGISTRY.register("star_book", StarBook::new, new Item.Properties());
+    public static final RegistryEntry<Item> IRON_DUST = ITEMS_REGISTRY.register("iron_dust", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> GOLD_DUST = ITEMS_REGISTRY.register("gold_dust", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> COPPER_DUST = ITEMS_REGISTRY.register("copper_dust", Item::new, new Item.Properties());
+    public static final RegistryEntry<Item> SUPERNOVA = ITEMS_REGISTRY.register("supernova", Item::new, new Item.Properties().stacksTo(16));
 
-    public static final RegistrySupplier<Item> MASK_OF_LUNA = ITEMS_REGISTRY.register("mask_of_luna",
+    public static final RegistryEntry<Item> MASK_OF_LUNA = ITEMS_REGISTRY.register("mask_of_luna",
             //? if >= 26.1.2 {
             /*Item::new,
             () -> new Item.Properties().stacksTo(1)
@@ -355,7 +358,7 @@ public final class ModItems {
                                     .build()
                     )
     );
-    public static final RegistrySupplier<Item> MASK_OF_SOL = ITEMS_REGISTRY.register("mask_of_sol",
+    public static final RegistryEntry<Item> MASK_OF_SOL = ITEMS_REGISTRY.register("mask_of_sol",
             //? if >= 26.1.2 {
             /*Item::new,
             () -> new Item.Properties().stacksTo(1)
@@ -390,7 +393,7 @@ public final class ModItems {
                                     .build()
                     )
     );
-    public static final RegistrySupplier<Item> JESTER_HELMET = ITEMS_REGISTRY.register("jester_helmet",
+    public static final RegistryEntry<Item> JESTER_HELMET = ITEMS_REGISTRY.register("jester_helmet",
             //? if >= 26.1.2 {
             /*Item::new,
             () -> new Item.Properties().stacksTo(1).humanoidArmor(ArmorMaterial.JESTER_MATERIAL, ArmorType.HELMET)
@@ -398,7 +401,7 @@ public final class ModItems {
             properties -> new ArmorItem(ArmorMaterial.JESTER_MATERIAL, ArmorItem.Type.HELMET, properties.stacksTo(1)), new Item.Properties()
             //? }
     );
-    public static final RegistrySupplier<Item> JESTER_CHESTPLATE = ITEMS_REGISTRY.register("jester_chestplate",
+    public static final RegistryEntry<Item> JESTER_CHESTPLATE = ITEMS_REGISTRY.register("jester_chestplate",
             //? if >= 26.1.2 {
             /*Item::new,
             () -> new Item.Properties().stacksTo(1).humanoidArmor(ArmorMaterial.JESTER_MATERIAL, ArmorType.CHESTPLATE)
@@ -406,7 +409,7 @@ public final class ModItems {
             properties -> new ArmorItem(ArmorMaterial.JESTER_MATERIAL, ArmorItem.Type.CHESTPLATE, properties.stacksTo(1)), new Item.Properties()
             //? }
     );
-    public static final RegistrySupplier<Item> JESTER_LEGGINS = ITEMS_REGISTRY.register("jester_leggins",
+    public static final RegistryEntry<Item> JESTER_LEGGINS = ITEMS_REGISTRY.register("jester_leggins",
             //? if >= 26.1.2 {
             /*Item::new,
             () -> new Item.Properties().stacksTo(1).humanoidArmor(ArmorMaterial.JESTER_MATERIAL, ArmorType.LEGGINGS)
@@ -414,7 +417,7 @@ public final class ModItems {
             properties -> new ArmorItem(ArmorMaterial.JESTER_MATERIAL, ArmorItem.Type.LEGGINGS, properties.stacksTo(1)), new Item.Properties()
             //? }
     );
-    public static final RegistrySupplier<Item> JESTER_BOOTS = ITEMS_REGISTRY.register("jester_boots",
+    public static final RegistryEntry<Item> JESTER_BOOTS = ITEMS_REGISTRY.register("jester_boots",
             //? if >= 26.1.2 {
             /*Item::new,
             () -> new Item.Properties().stacksTo(1).humanoidArmor(ArmorMaterial.JESTER_MATERIAL, ArmorType.BOOTS)
@@ -422,9 +425,9 @@ public final class ModItems {
             properties -> new ArmorItem(Holder.direct(ArmorMaterial.JESTER_MATERIAL.value()), ArmorItem.Type.BOOTS, properties.stacksTo(1)), new Item.Properties()
             //? }
     );
-    public static final RegistrySupplier<Item> CRYSTAL_MOON = ITEMS_REGISTRY.register("crystal_moon", Item::new, new Item.Properties().stacksTo(16));
+    public static final RegistryEntry<Item> CRYSTAL_MOON = ITEMS_REGISTRY.register("crystal_moon", Item::new, new Item.Properties().stacksTo(16));
 
-    public static final RegistrySupplier<Item> MOON_HELMET = ITEMS_REGISTRY.register("moon_helmet",
+    public static final RegistryEntry<Item> MOON_HELMET = ITEMS_REGISTRY.register("moon_helmet",
             //? if >= 26.1.2 {
             /*Item::new, () -> new Item.Properties().stacksTo(1).humanoidArmor(
                     ArmorMaterial.MOON_MATERIAL,
@@ -466,7 +469,7 @@ public final class ModItems {
                                     .build()
                     ));
 
-    public static final RegistrySupplier<Item> MOON_CHESTPLATE = ITEMS_REGISTRY.register("moon_chestplate",
+    public static final RegistryEntry<Item> MOON_CHESTPLATE = ITEMS_REGISTRY.register("moon_chestplate",
             //? if >= 26.1.2 {
             /*Item::new, () -> new Item.Properties().stacksTo(1)
                     .humanoidArmor(
@@ -509,7 +512,7 @@ public final class ModItems {
                                     .build()
                     ));
 
-    public static final RegistrySupplier<Item> MOON_LEGGINS = ITEMS_REGISTRY.register("moon_leggins",
+    public static final RegistryEntry<Item> MOON_LEGGINS = ITEMS_REGISTRY.register("moon_leggins",
             //? if >= 26.1.2 {
             /*Item::new, () -> new Item.Properties().stacksTo(1).humanoidArmor(
                     ArmorMaterial.MOON_MATERIAL,
@@ -551,7 +554,7 @@ public final class ModItems {
                                     .build()
                     ));
 
-    public static final RegistrySupplier<Item> MOON_BOOTS = ITEMS_REGISTRY.register("moon_boots",
+    public static final RegistryEntry<Item> MOON_BOOTS = ITEMS_REGISTRY.register("moon_boots",
             //? if >= 26.1.2 {
             /*Item::new, () -> new Item.Properties().stacksTo(1).humanoidArmor(
                     ArmorMaterial.MOON_MATERIAL,
@@ -593,7 +596,7 @@ public final class ModItems {
                                     .build()
                     ));
 
-    public static final RegistrySupplier<Item> SEED_PACKET = ITEMS_REGISTRY.register("seed_packet", SeedPacket::new, new Item.Properties().stacksTo(16));
+    public static final RegistryEntry<Item> SEED_PACKET = ITEMS_REGISTRY.register("seed_packet", SeedPacket::new, new Item.Properties().stacksTo(16));
 
     public static Item.Properties repairable(Item.Properties properties, TagKey<Item> repairItems) {
         return properties;
@@ -654,7 +657,7 @@ public final class ModItems {
                 );
     }
 
-    public static final RegistrySupplier<Item> AMETHYST_HELMET = ITEMS_REGISTRY.register("amethyst_helmet",
+    public static final RegistryEntry<Item> AMETHYST_HELMET = ITEMS_REGISTRY.register("amethyst_helmet",
             //? if >= 26.1.2 {
             /*Item::new, () -> new Item.Properties().stacksTo(1).humanoidArmor(
                     ArmorMaterial.AMETHYST_MATERIAL,
@@ -705,7 +708,7 @@ public final class ModItems {
                                     .build()
                     ));
 
-    public static final RegistrySupplier<Item> AMETHYST_CHESTPLATE = ITEMS_REGISTRY.register("amethyst_chestplate",
+    public static final RegistryEntry<Item> AMETHYST_CHESTPLATE = ITEMS_REGISTRY.register("amethyst_chestplate",
             //? if >= 26.1.2 {
             /*Item::new, () -> new Item.Properties().stacksTo(1).humanoidArmor(
                     ArmorMaterial.AMETHYST_MATERIAL,
@@ -756,7 +759,7 @@ public final class ModItems {
                                     .build()
                     ));
 
-    public static final RegistrySupplier<Item> AMETHYST_LEGGINS = ITEMS_REGISTRY.register("amethyst_leggins",
+    public static final RegistryEntry<Item> AMETHYST_LEGGINS = ITEMS_REGISTRY.register("amethyst_leggins",
             //? if >= 26.1.2 {
             /*Item::new, () -> new Item.Properties().stacksTo(1).humanoidArmor(
                     ArmorMaterial.AMETHYST_MATERIAL,
@@ -807,7 +810,7 @@ public final class ModItems {
                                     .build()
                     ));
 
-    public static final RegistrySupplier<Item> AMETHYST_BOOTS = ITEMS_REGISTRY.register("amethyst_boots",
+    public static final RegistryEntry<Item> AMETHYST_BOOTS = ITEMS_REGISTRY.register("amethyst_boots",
             //? if >= 26.1.2 {
             /*Item::new, () -> new Item.Properties().stacksTo(1).humanoidArmor(
                     ArmorMaterial.AMETHYST_MATERIAL,
@@ -868,8 +871,16 @@ public final class ModItems {
         return tool(material, CustomTags.STAR_HAMMER_MINABLE, attackDamage, attackSpeed, 0.0f);
     }
 
-    public static void init() {
+    public static void init(
+            //? if neoforge {
+            IEventBus modEventBus
+            //? }
+    ) {
         WishingStars.init();
-        ITEMS.register();
+        ITEMS.register(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
     }
 }

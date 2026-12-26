@@ -261,3 +261,44 @@ publisher {
         if (tasks.names.contains("remapJar")) tasks.named("remapJar") else tasks.named("jar")
     )
 }
+
+val pocketDimensionCount = 64
+val pocketDimensionDir = layout.projectDirectory.dir("src/main/resources/data/stargazer/dimension")
+
+val generatePocketDimensions by tasks.registering {
+    group = "stargazer"
+    description = "Generates the 64 space_station_* dimension JSON files."
+
+    // 让任务在目录内容变化时自动重跑
+    inputs.property("count", pocketDimensionCount)
+    outputs.dir(pocketDimensionDir)
+
+    doLast {
+        val dir = pocketDimensionDir.asFile
+        dir.mkdirs()
+
+        for (i in 0 until pocketDimensionCount) {
+            dir.resolve("space_station_$i.json").writeText(
+                """
+                {
+                  "type": "stargazer:space_station",
+                  "generator": {
+                    "type": "minecraft:flat",
+                    "settings": {
+                      "biome": "minecraft:the_void",
+                      "lakes": false,
+                      "features": false,
+                      "layers": [],
+                      "structure_overrides": []
+                    }
+                  }
+                }
+                """.trimIndent()
+            )
+        }
+    }
+}
+
+tasks.named<ProcessResources>("processResources") {
+    dependsOn(generatePocketDimensions)
+}

@@ -2,7 +2,6 @@ package com.github.starcatcher21.stargazer.mechanics.dash;
 
 import com.github.starcatcher21.stargazer.Keybinds;
 import com.github.starcatcher21.stargazer.StargazerAttributes;
-import dev.architectury.networking.NetworkManager;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.Direction;
@@ -109,7 +108,13 @@ public class DashClient {
         if (Keybinds.DASH_KEY.isDown() && !isOnCooldown()) {
             Dash.setDashing(player.getUUID());
 
-            NetworkManager.sendToServer(DashPayload.empty());
+            //? if fabric {
+            /*net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking.send(DashPayload.empty());
+            *///? } else if >= 26.1.2 {
+            /*net.neoforged.neoforge.client.network.ClientPacketDistributor.sendToServer(DashPayload.empty());
+            *///? } else {
+            net.neoforged.neoforge.network.PacketDistributor.sendToServer(DashPayload.empty());
+            //? }
 
             dashCooldown = 5;
             dashes--;

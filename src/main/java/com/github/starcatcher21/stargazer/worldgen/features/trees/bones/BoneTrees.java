@@ -44,7 +44,6 @@ public class BoneTrees extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        MoonBlocks.PRISMATIC_SHARD_BLOCK.listen(block -> {
             Cinema = register("Cinema");
             NotCinema = register("NotCinema");
             BALD1 = register("Bald1");
@@ -70,7 +69,6 @@ public class BoneTrees extends Feature<TreeConfig> {
             TREELIST.add(BALD1);
             TREELIST.add(BALD2);
             TREELIST.add(BALD3);
-        });
     }
 
     @Override

@@ -1,0 +1,19 @@
+{
+  "type": "stargazer:starforge",
+  "pattern": [
+    "  S  ",
+    "  I  ",
+    "SIPIS",
+    "  I  ",
+    "S   S"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "S": "stargazer:yellow_star",
+    "P": "stargazer:metal_panel"
+  },
+  "result": {
+    "count": 1,
+    "id": "stargazer:metal_casing"
+  }
+}

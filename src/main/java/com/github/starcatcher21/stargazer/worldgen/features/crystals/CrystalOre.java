@@ -31,12 +31,10 @@ public class CrystalOre extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        MoonBlocks.MOON_ROCK_CRYSTALS.listen(block -> {
             CRYSTAL = register("CRYSTAL");
             CRYSTAL2 = register("CRYSTAL2");
             crystal1.init(CRYSTAL);
             crystal2.init(CRYSTAL2);
-        });
     }
 
     @Override

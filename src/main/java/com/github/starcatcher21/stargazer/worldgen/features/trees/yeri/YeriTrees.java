@@ -35,10 +35,8 @@ public class YeriTrees extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        RedOrbBlocks.YERI_LEAVES.listen(block -> {
             treeSmall = register("yeriSmall");
             YeriTree.init(treeSmall);
-        });
     }
 
     @Override

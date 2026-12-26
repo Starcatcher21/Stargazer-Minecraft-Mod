@@ -26,6 +26,11 @@ public class FabricPlacedFeatures {
                 GenerationStep.Decoration.UNDERGROUND_ORES,
                 PlacedFeatures.IRON_ORE
         );
+        BiomeModifications.addFeature(
+                BiomeSelectors.tag(BiomeTags.WANDDER),
+                GenerationStep.Decoration.UNDERGROUND_ORES,
+                PlacedFeatures.MARBLE
+        );
     }
 }
 *///? }

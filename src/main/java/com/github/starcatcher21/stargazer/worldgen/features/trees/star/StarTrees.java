@@ -38,12 +38,10 @@ public class StarTrees extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        StarBlocks.STAR_LEAVES.listen(block -> {
             treeSmall = register("starSmall", 8);
             treeMid = register("starMid", 10);
             treeHi = register("starHi", 12);
             treeMeg = register("starMeg", 14);
-        });
     }
 
     @Override

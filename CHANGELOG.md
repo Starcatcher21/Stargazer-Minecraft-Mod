@@ -1,1 +1,1 @@
-- proper datagen for worldgen
+- move to starlib instead of architectury api

@@ -59,7 +59,6 @@ public class GlassTrees extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        RedOrbBlocks.GLASS_LOG.listen(block -> {
             TRANS = register("trans", Blocks.GLASS.defaultBlockState());
 
             //? if >= 26.2 {
@@ -97,7 +96,6 @@ public class GlassTrees extends Feature<TreeConfig> {
             RED        = register("red",        Blocks.RED_STAINED_GLASS.defaultBlockState());
             BLACK      = register("black",      Blocks.BLACK_STAINED_GLASS.defaultBlockState());
             //?}
-        });
     }
 
     @Override

@@ -504,6 +504,13 @@ public class RecipeProvider
                         .unlockedBy(getHasName(MoonBlocks.MOON_ROCK.get()), this.has(MoonBlocks.MOON_ROCK.get()))
                         .save(this.output);
 
+                shaped(RecipeCategory.BUILDING_BLOCKS, Wander.MARBLE_BRICKS.get(), 4)
+                        .define('#', Wander.MARBLE.get())
+                        .pattern("##")
+                        .pattern("##")
+                        .unlockedBy(getHasName(Wander.MARBLE.get()), this.has(Wander.MARBLE.get()))
+                        .save(this.output);
+
                 shaped(RecipeCategory.BUILDING_BLOCKS, ModBlock.AMETHYST_BRICKS.get(), 4)
                         .define('#', ModItems.PURE_AMETHYST_INGOT.get())
                         .pattern("##")
@@ -581,6 +588,24 @@ public class RecipeProvider
 
                 slabBuilder(RecipeCategory.BUILDING_BLOCKS, MoonBlocks.MOON_ROCK_BRICKS_SLAB.get(), Ingredient.of(MoonBlocks.MOON_ROCK_BRICKS.get()))
                         .unlockedBy("rock", has(MoonBlocks.MOON_ROCK_BRICKS.get()))
+                        .save(output);
+                slabBuilder(RecipeCategory.BUILDING_BLOCKS, Wander.MARBLE_BRICKS_SLAB.get(), Ingredient.of(Wander.MARBLE_BRICKS.get()))
+                        .unlockedBy("rock", has(Wander.MARBLE.get()))
+                        .save(output);
+                slabBuilder(RecipeCategory.BUILDING_BLOCKS, Wander.MARBLE_SLAB.get(), Ingredient.of(Wander.MARBLE.get()))
+                        .unlockedBy("rock", has(Wander.MARBLE.get()))
+                        .save(output);
+                stairBuilder(Wander.MARBLE_BRICKS_STAIRS.get(), Ingredient.of(Wander.MARBLE_BRICKS.get()))
+                        .unlockedBy("rock", has(Wander.MARBLE_BRICKS.get()))
+                        .save(output);
+                stairBuilder(Wander.MARBLE_STAIRS.get(), Ingredient.of(Wander.MARBLE.get()))
+                        .unlockedBy("rock", has(Wander.MARBLE.get()))
+                        .save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, Wander.MARBLE_WALL.get(), Ingredient.of(Wander.MARBLE.get()))
+                        .unlockedBy("rock", has(Wander.MARBLE.get()))
+                        .save(output);
+                wallBuilder(RecipeCategory.BUILDING_BLOCKS, Wander.MARBLE_BRICKS_WALL.get(), Ingredient.of(Wander.MARBLE_BRICKS.get()))
+                        .unlockedBy("rock", has(Wander.MARBLE_BRICKS.get()))
                         .save(output);
                 stairBuilder(MoonBlocks.MOON_ROCK_BRICKS_STAIRS.get(), Ingredient.of(MoonBlocks.MOON_ROCK_BRICKS.get()))
                         .unlockedBy("rock", has(MoonBlocks.MOON_ROCK_BRICKS.get()))

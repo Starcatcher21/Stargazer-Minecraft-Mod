@@ -8,7 +8,7 @@ import net.minecraft.world.level.block.state.BlockState;
 
 public class crown {
     public static void CinemaInit(Tree tree, Block fruit) {
-        StarBlocks.COSMIC_BLOCK.listen(tree::addReplacableBlock);
+        tree.addReplacableBlock(StarBlocks.COSMIC_BLOCK.get());
         tree.addReplacableBlock(Blocks.AIR);
         tree.addFruit(fruit.defaultBlockState());
         tree.setFruitChange(100);

@@ -40,7 +40,6 @@ public class Bubbles extends Feature<TreeConfig> {
         return tree;
     }
     public static void init() {
-        ModBlock.UNTITLED.listen(block -> {
             R3 = register("R3");
             G3 = register("G3");
             B3 = register("B3");
@@ -69,7 +68,6 @@ public class Bubbles extends Feature<TreeConfig> {
             dxd.init(G2);
             dxd.init(B2);
             dxd.init(I2);
-        });
     }
 
     @Override

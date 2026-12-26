@@ -36,14 +36,12 @@ public class DarknessTrees extends Feature<TreeConfig> {
         return tree;
     }
     public static void init() {
-        Darkness.DARKNESS_LEAVES.listen(block -> {
             var1 = register("default");
             var2 = register("default2");
             var3 = register("default3");
             DarkTree.init(var1);
             DarkTree2.init(var2);
             DarkTree3.init(var3);
-        });
     }
 
     @Override

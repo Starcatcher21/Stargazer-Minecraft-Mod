@@ -1,29 +1,38 @@
 package com.github.starcatcher21.stargazer.nbt;
 
 import com.github.starcatcher21.stargazer.Stargazer;
-import java.util.function.UnaryOperator;
 
-import dev.architectury.registry.registries.DeferredRegister;
-import dev.architectury.registry.registries.RegistrySupplier;
-import net.minecraft.core.Registry;
+import com.github.starcatcher21.starlib.registries.DataComponentTypeRegistry;
+import com.github.starcatcher21.starlib.registries.Registration;
+import com.github.starcatcher21.starlib.registries.RegistryEntry;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+//? if neoforge {
+import net.neoforged.bus.api.IEventBus;
+//? }
 
 public class ComponentTypes {
-    public static final DeferredRegister<DataComponentType<?>> DATA_COMPONENTS =
-            DeferredRegister.create(Stargazer.MOD_ID, Registries.DATA_COMPONENT_TYPE);
+    public static final Registration<DataComponentType<?>> DATA_COMPONENTS =
+            new Registration<DataComponentType<?>>(Stargazer.MOD_ID, BuiltInRegistries.DATA_COMPONENT_TYPE);
+    public static final DataComponentTypeRegistry DATA_COMPONENT_TYPE_REGISTRY = new DataComponentTypeRegistry(Stargazer.MOD_ID, DATA_COMPONENTS);
 
-    public static final RegistrySupplier<DataComponentType<StarPatternsComponent>> STAR_PATTERNS =
-            DATA_COMPONENTS.register("star_patterns", () -> DataComponentType.<StarPatternsComponent>builder()
+    public static final RegistryEntry<DataComponentType<StarPatternsComponent>> STAR_PATTERNS =
+            DATA_COMPONENT_TYPE_REGISTRY.register("star_patterns", DataComponentType.<StarPatternsComponent>builder()
                     .persistent(StarPatternsComponent.CODEC)
                     .networkSynchronized(StarPatternsComponent.PACKET_CODEC)
                     .cacheEncoding()
                     .build()
             );
 
-    public static void init() {
-        DATA_COMPONENTS.register();
+    public static void init(
+            //? if neoforge {
+            IEventBus modEventBus
+            //? }
+    ) {
+        DATA_COMPONENTS.register(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
     }
 }

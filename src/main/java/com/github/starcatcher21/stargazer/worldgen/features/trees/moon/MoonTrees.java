@@ -36,10 +36,10 @@ public class MoonTrees extends Feature<TreeConfig> {
 
     public static Tree register(String name) {
         Tree tree = new Tree(true, name, MoonBlocks.MOON_LOG.get().defaultBlockState().setValue(BlockStateProperties.AXIS, Direction.Axis.Y), MoonBlocks.MOON_LEAVES.get().defaultBlockState());
-        MoonBlocks.GEODE_FRUIT.listen(block -> tree.addFruit(block.defaultBlockState().setValue(GeodeFruit.STAGE, GeodeFruitStage.grown).setValue(GeodeFruit.FACING, Direction.NORTH)));
-        MoonBlocks.GEODE_FRUIT.listen(block -> tree.addFruit(block.defaultBlockState().setValue(GeodeFruit.STAGE, GeodeFruitStage.grown).setValue(GeodeFruit.FACING, Direction.SOUTH)));
-        MoonBlocks.GEODE_FRUIT.listen(block -> tree.addFruit(block.defaultBlockState().setValue(GeodeFruit.STAGE, GeodeFruitStage.grown).setValue(GeodeFruit.FACING, Direction.WEST)));
-        MoonBlocks.GEODE_FRUIT.listen(block -> tree.addFruit(block.defaultBlockState().setValue(GeodeFruit.STAGE, GeodeFruitStage.grown).setValue(GeodeFruit.FACING, Direction.EAST)));
+        tree.addFruit(MoonBlocks.GEODE_FRUIT.get().defaultBlockState().setValue(GeodeFruit.STAGE, GeodeFruitStage.grown).setValue(GeodeFruit.FACING, Direction.NORTH));
+        tree.addFruit(MoonBlocks.GEODE_FRUIT.get().defaultBlockState().setValue(GeodeFruit.STAGE, GeodeFruitStage.grown).setValue(GeodeFruit.FACING, Direction.SOUTH));
+        tree.addFruit(MoonBlocks.GEODE_FRUIT.get().defaultBlockState().setValue(GeodeFruit.STAGE, GeodeFruitStage.grown).setValue(GeodeFruit.FACING, Direction.WEST));
+        tree.addFruit(MoonBlocks.GEODE_FRUIT.get().defaultBlockState().setValue(GeodeFruit.STAGE, GeodeFruitStage.grown).setValue(GeodeFruit.FACING, Direction.EAST));
         tree.setFruitChange(12);
         TREELIST.add(tree);
         return tree;
@@ -48,14 +48,12 @@ public class MoonTrees extends Feature<TreeConfig> {
     public static void init() {
         MoonBase.leavesInit();
 
-        MoonBlocks.MOON_LEAVES.listen(block -> {
             SmallMoon = register("SmallMoon");
             MoonTree1.init(SmallMoon);
             HiMoon = register("HiMoon");
             MoonTree2.init(HiMoon);
             DoubleMoon = register("DoubleMoon");
             MoonTree3.init(DoubleMoon);
-        });
     }
 
     @Override

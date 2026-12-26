@@ -37,7 +37,6 @@ public class NebulaTrees extends Feature<TreeConfig> {
         return tree;
     }
     public static void init() {
-        Nebulas.YELLOW_NEBULA_LEAVES.listen(block -> {
             BLUETREE = register("blue");
             PURPLETREE = register("purple");
             REDTREE = register("red");
@@ -46,7 +45,6 @@ public class NebulaTrees extends Feature<TreeConfig> {
             Blue.init(BLUETREE);
             Red.init(REDTREE);
             Yellow.init(YELLOWTREE);
-        });
     }
 
     @Override

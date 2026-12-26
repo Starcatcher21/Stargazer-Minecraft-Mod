@@ -197,7 +197,7 @@ public class AdvancementsProvider
         AdvancementHolder teeth_plant = Advancement.Builder.advancement()
                 .parent(portal)
                 .display(
-                        registryValue(MoonBlocks.STAR_TRAP), // The display icon
+                        MoonBlocks.STAR_TRAP.get(), // The display icon
                         Component.literal("Does this plant have teeth?"), // The title
                         Component.literal("Ouch that hurts"), // The description
                         null,
@@ -226,7 +226,7 @@ public class AdvancementsProvider
                 .addCriterion("ghost", PlayerTrigger.TriggerInstance.located(
                         Optional.of(lookingAtEntityPredicate(
                                 registryEntryLookupEntity,
-                                registryValue(EntityRegistry.GHOST_ENTITY),
+                                registryValue(EntityRegistry.GHOST_ENTITY.get()),
                                 Optional.empty()
                         ).build())))
                 .save(consumer, Stargazer.MOD_ID + ":ghost");
@@ -243,7 +243,7 @@ public class AdvancementsProvider
                         true, // Announce it to chat
                         true // Hide it in the advancement tab until it's achieved
                 )
-                .addCriterion("hurt", PlayerHurtEntityTrigger.TriggerInstance.playerHurtEntity(Optional.empty(), Optional.of(entityPredicate(registryEntryLookupEntity, registryValue(EntityRegistry.GHOST_ENTITY)).build())))
+                .addCriterion("hurt", PlayerHurtEntityTrigger.TriggerInstance.playerHurtEntity(Optional.empty(), Optional.of(entityPredicate(registryEntryLookupEntity, registryValue(EntityRegistry.GHOST_ENTITY.get())).build())))
                 .save(consumer, Stargazer.MOD_ID + ":gravity");
 
         AdvancementHolder pac = Advancement.Builder.advancement()
@@ -261,7 +261,7 @@ public class AdvancementsProvider
                 .addCriterion("pacman look", PlayerTrigger.TriggerInstance.located(
                         Optional.of(lookingAtEntityPredicate(
                                 registryEntryLookupEntity,
-                                registryValue(EntityRegistry.GHOST_ENTITY),
+                                registryValue(EntityRegistry.GHOST_ENTITY.get()),
                                 Optional.of("pacman")
                         ).build())))
                 .save(consumer, Stargazer.MOD_ID + ":pac");
@@ -282,7 +282,7 @@ public class AdvancementsProvider
                 .addCriterion("meet again", PlayerTrigger.TriggerInstance.located(
                         Optional.of(lookingAtEntityPredicate(
                                 registryEntryLookupEntity,
-                                registryValue(EntityRegistry.GHOST_ENTITY),
+                                registryValue(EntityRegistry.GHOST_ENTITY.get()),
                                 Optional.of("bill")
                         ).build())))
                 .save(consumer, Stargazer.MOD_ID + ":bill");
@@ -302,7 +302,7 @@ public class AdvancementsProvider
                 .addCriterion("adventure", PlayerTrigger.TriggerInstance.located(
                         Optional.of(lookingAtEntityPredicate(
                                 registryEntryLookupEntity,
-                                registryValue(EntityRegistry.GHOST_ENTITY),
+                                registryValue(EntityRegistry.GHOST_ENTITY.get()),
                                 Optional.of("adventure")
                         ).build())))
                 .save(consumer, Stargazer.MOD_ID + ":adventure");

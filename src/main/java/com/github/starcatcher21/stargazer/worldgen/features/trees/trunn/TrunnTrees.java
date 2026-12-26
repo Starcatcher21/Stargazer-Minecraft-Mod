@@ -35,10 +35,8 @@ public class TrunnTrees extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        Wander.TRUNN_LEAVES.listen(block -> {
             treeSmall = register("trunn");
             TrunnTree.init(treeSmall);
-        });
     }
 
     @Override

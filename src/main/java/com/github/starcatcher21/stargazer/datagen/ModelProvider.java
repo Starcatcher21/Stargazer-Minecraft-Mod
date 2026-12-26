@@ -3,7 +3,6 @@
 
 import com.github.starcatcher21.stargazer.Stargazer;
 import com.github.starcatcher21.stargazer.block.ModBlock;
-import com.github.starcatcher21.stargazer.block.ModFluids;
 import com.github.starcatcher21.stargazer.block.clases.StarBerryBushBlock;
 import com.github.starcatcher21.stargazer.block.clases.energy.cables.YellowCable;
 import com.github.starcatcher21.stargazer.block.clases.moon.plants.MoonCrop;
@@ -78,7 +77,7 @@ public class ModelProvider
                 "star_stone", "geode_fruit_block", "star_trap", "forget_me_now",
                 "potted_forget_me_now", "cosmic_block", "star_barrier_block", "border_block",
                 "star_leaves", "aurora", "star_display", "eye_log", "eye_jar", "eye_fern",
-                "eyes", "gradi", "potted_gradi", "chessboard"
+                "eyes", "gradi", "potted_gradi", "space_station_teleporter", "chessboard"
         );
         return BuiltInRegistries.BLOCK.listElements()
                 .filter(holder -> {
@@ -430,7 +429,6 @@ public class ModelProvider
         registerExistingModel(blockStateModelGenerator, ModBlock.SPACE_JAM_BLOCK.get(), "space_jam_block");
         registerExistingModel(blockStateModelGenerator, MoonBlocks.CRYSTALIZER.get(), "crystalizer");
         blockStateModelGenerator.createTrivialCube(ModBlock.UNTITLED.get());
-        blockStateModelGenerator.createTrivialCube(ModFluids.DREAM_BLOCK.get());
         blockStateModelGenerator.createOrientableTrapdoor(MoonBlocks.MOON_PLANKS_TRAPDOOR.get());
         blockStateModelGenerator.createOrientableTrapdoor(RedOrbBlocks.YERI_PLANKS_TRAPDOOR.get());
         blockStateModelGenerator.createOrientableTrapdoor(RedOrbBlocks.SPIRO_PLANKS_TRAPDOOR.get());
@@ -446,13 +444,14 @@ public class ModelProvider
                 .slab(Wander.MARBLE_BRICKS_SLAB.get())
                 .stairs(Wander.MARBLE_BRICKS_STAIRS.get());
         blockStateModelGenerator.createAxisAlignedPillarBlock(Wander.MARBLE_PILLAR.get(), TexturedModel.COLUMN);
+        blockStateModelGenerator.createTrivialCube(SpaceStation.METAL_CASING.get());
+        blockStateModelGenerator.createTrivialCube(SpaceStation.METAL_PANEL.get());
     }
 
     //? if fabric {
     /^@Override
     ^///?}
     public void generateItemModels(ItemModelGenerators itemModelGenerator) {
-        itemModelGenerator.generateFlatItem(ModFluids.DREAM_BUCKET.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.SOL_CRYSTAL.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(ModItems.MASK_OF_SOL.get(), ModelTemplates.FLAT_ITEM);
         itemModelGenerator.generateFlatItem(Crops.STARBERRY.get(), ModelTemplates.FLAT_ITEM);

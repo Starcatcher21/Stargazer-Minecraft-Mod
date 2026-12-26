@@ -38,7 +38,6 @@ public class CurveTrees extends Feature<TreeConfig> {
     }
     public static void init() {
         CurveBase.CurveBaseInit();
-        MoonBlocks.CURVE_LEAVES.listen(block -> {
             for (Direction dir : GROW_DIRECTIONS) {
                 for (int i = 0; i < 1; i++) {
                     for (Direction dir2 : GROW_DIRECTIONS_UD) {
@@ -55,7 +54,6 @@ public class CurveTrees extends Feature<TreeConfig> {
                     }
                 }
             }
-        });
     }
 
     @Override

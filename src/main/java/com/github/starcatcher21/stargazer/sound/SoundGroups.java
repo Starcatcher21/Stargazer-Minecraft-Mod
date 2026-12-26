@@ -6,13 +6,13 @@ import net.minecraft.world.level.block.SoundType;
 
 public class SoundGroups {
     private static final Random random = new Random();
-    public static final SoundType STAR = new DeferredSoundType(
+    public static final SoundType STAR = new SoundType(
             0.1F,
             1.5F + random.nextFloat(0.2F),
-            SoundEffects.BLOCK_COSMIC_BREAK,
-            () -> SoundEvents.EMPTY,
-            SoundEffects.BLOCK_COSMIC_PLACE,
-            () -> SoundEvents.EMPTY,
-            SoundEffects.BLOCK_COSMIC_LAND
+            SoundEffects.BLOCK_COSMIC_BREAK.get(),
+            SoundEvents.EMPTY,
+            SoundEffects.BLOCK_COSMIC_PLACE.get(),
+            SoundEvents.EMPTY,
+            SoundEffects.BLOCK_COSMIC_LAND.get()
     );
 }

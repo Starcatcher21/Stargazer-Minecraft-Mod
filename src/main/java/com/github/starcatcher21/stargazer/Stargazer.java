@@ -3,18 +3,15 @@ package com.github.starcatcher21.stargazer;
 import com.github.starcatcher21.stargazer.CreativeTab.ItemGroup;
 import com.github.starcatcher21.stargazer.block.BlockTypes;
 import com.github.starcatcher21.stargazer.block.ModBlock;
-import com.github.starcatcher21.stargazer.block.ModFluids;
 import com.github.starcatcher21.stargazer.compat.jei.ClientRecipes;
 import com.github.starcatcher21.stargazer.energy.EnergyCapabilities;
 //? if neoforge {
-import com.github.starcatcher21.stargazer.datagen.NeoForgeDataGenerator;
 import com.github.starcatcher21.stargazer.item.armor.ArmorMaterial;
+import com.github.starcatcher21.stargazer.datagen.NeoForgeDataGenerator;
 import com.github.starcatcher21.stargazer.particle.NeoforgeParticleRegistration;
-import com.github.starcatcher21.stargazer.block.NeoForgeFluidClientEvents;
 //? }
 import com.github.starcatcher21.stargazer.effects.Potions;
 import com.github.starcatcher21.stargazer.effects.StatusEffects;
-import com.github.starcatcher21.stargazer.renderer.CustomRederPipelines;
 import com.github.starcatcher21.stargazer.entity.EntityRegistry;
 //? if >= 26.1.2 {
 /*import com.github.starcatcher21.stargazer.item.ConsumeEffectsRegistry;
@@ -30,19 +27,19 @@ import com.github.starcatcher21.stargazer.nbt.Patterns;
 import com.github.starcatcher21.stargazer.nbt.StarPattern;
 import com.github.starcatcher21.stargazer.network.MoonRulePayload;
 import com.github.starcatcher21.stargazer.particle.Particles;
+import com.github.starcatcher21.stargazer.renderer.CustomRederPipelines;
 import com.github.starcatcher21.stargazer.screens.ScreenHandlerTypes;
 import com.github.starcatcher21.stargazer.screens.recipe.RecipeTypes;
 import com.github.starcatcher21.stargazer.sound.SoundEffects;
 import com.github.starcatcher21.stargazer.stats.ModStats;
 import com.github.starcatcher21.stargazer.villager.ModTraids;
+import com.github.starcatcher21.stargazer.world.SpaceStationDimensions;
 import com.github.starcatcher21.stargazer.worldgen.BiomeReg;
 import com.github.starcatcher21.stargazer.worldgen.BiomeTags;
 import com.github.starcatcher21.stargazer.worldgen.CustomFeatures;
 import com.github.starcatcher21.stargazer.worldgen.features.PlacedFeatures;
 import com.github.starcatcher21.stargazer.worldgen.features.trees.TreesRegistry;
-import dev.architectury.event.events.common.LifecycleEvent;
-import dev.architectury.event.events.common.TickEvent;
-import dev.architectury.networking.NetworkManager;
+import com.github.starcatcher21.starlib.events.CommonEvents;
 import net.minecraft.server.level.ServerPlayer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -120,7 +117,7 @@ public final class Stargazer
         Criterias.init(modEventBus);
         //?}
 
-        initCommon();
+        initCommon(modEventBus);
         //? if < 26.1.2 {
         modEventBus.addListener(CustomRederPipelines::onRegisterShaders);
         //? } else {
@@ -136,13 +133,8 @@ public final class Stargazer
             /*NeoForge.EVENT_BUS.register(ClientRecipes.Sync.class);
             NeoForge.EVENT_BUS.register(ClientRecipes.Receive.class);
             *///? }
-            //? if >= 26.1.2 {
-            /*modEventBus.addListener(NeoForgeFluidClientEvents::registerFluidModels);
-             *///? } else {
-            modEventBus.addListener(NeoForgeFluidClientEvents::registerClientExtensions);
-            //? }
             modEventBus.addListener(NeoforgeParticleRegistration::register);
-            StargazerClient.initClient();
+            StargazerClient.initClient(modEventBus);
             NeoForge.EVENT_BUS.addListener(StargazerNeoForgeRenderEvents::onRenderLevelStage);
         }
         modEventBus.addListener(StargazerNeoForgeAttributes::onEntityAttributeModification);
@@ -155,21 +147,56 @@ public final class Stargazer
 
     private static boolean lastMoonRule = true;
 
-    public static void initCommon() {
-        EntityRegistry.init();
+    public static void initCommon(
+            //? if neoforge {
+            IEventBus modEventBus
+            //? }
+    ) {
+        EntityRegistry.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
         StargazerNetworking.registerPackets();
-        ModFluids.FLUIDS.register();
-        ModItems.init();
-        SoundEffects.init();
-        StatusEffects.init();
-        ModBlock.init();
+        SoundEffects.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
+        StatusEffects.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
+        ModBlock.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
+        ModItems.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
         RegistryKeys.init();
-        ComponentTypes.init();
+        ComponentTypes.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
         StarPattern.init();
         Patterns.init();
-        ScreenHandlerTypes.init();
+        ScreenHandlerTypes.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
         CustomFeatures.init();
-        Potions.init();
+        Potions.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
         GameRules.init();
         DamageTypeRegistry.init();
         BiomeReg.init();
@@ -177,19 +204,28 @@ public final class Stargazer
         //? if >= 26.1.2 {
         /*ConsumeEffectsRegistry.init();
         *///? }
-        BlockTypes.init();
+        BlockTypes.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
         PointOfIntrests.init();
         ItemGroup.init();
         CustomTags.init();
-        Particles.init();
-        TreesRegistry.init();
+        Particles.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
+        CommonEvents.onServerAboutToStart(server -> {
+            TreesRegistry.init();
+        });
         PlacedFeatures.init();
         ModStats.init();
         init();
         Criterias.init();
 
-        // Replaced Fabric ServerLifecycleEvents with Architectury LifecycleEvent
-        LifecycleEvent.SERVER_STARTED.register(server -> {
+        CommonEvents.onServerAboutToStart(server -> {
             var registryManager = server.registryAccess();
             //? if >= 26.1.2 {
             /*long patternCount = registryManager.lookupOrThrow(RegistryKeys.STAR_PATTERN).size();
@@ -199,17 +235,17 @@ public final class Stargazer
             LOGGER.info("Loaded: " + patternCount + " Star Patterns");
         });
 
-        LifecycleEvent.SETUP.register(() -> {
+        CommonEvents.onSetup(() -> {
             ModStats.setup();
         });
 
-        TickEvent.SERVER_LEVEL_POST.register( level -> {
+        CommonEvents.onServerLevelTickPost( level -> {
             for (ServerPlayer player : level.players()) {
                 PlayerCosmicGrav.tick(player);
                 PlayerRedOrbGrav.tick(player);
             }
         });
-        TickEvent.SERVER_POST.register(server -> {
+        CommonEvents.onServerTickPost(server -> {
             AtomicBoolean current = new AtomicBoolean(true);
             //? if < 26.1.2 {
             current.set(server.overworld()
@@ -227,14 +263,26 @@ public final class Stargazer
                 lastMoonRule = current.get();
 
                 for (ServerPlayer player : server.getPlayerList().getPlayers()) {
-                    if (NetworkManager.canPlayerReceive(player, MoonRulePayload.TYPE)) {
-                        NetworkManager.sendToPlayer(player, new MoonRulePayload(current.get()));
+                    //? if fabric {
+                    /*if (net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.canSend(player, MoonRulePayload.TYPE)) {
+                        net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking.send(player, new MoonRulePayload(current.get()));
                     }
+                    *///? } else {
+                    if (player.connection.hasChannel(MoonRulePayload.TYPE)) {
+                        net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(player, new MoonRulePayload(current.get()));
+                    }
+                    //? }
                 }
             }
         });
 
         ModTraids.init();
         RecipeTypes.init();
+        SpaceStationDimensions.init();
+        CommonEvents.init(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
     }
 }

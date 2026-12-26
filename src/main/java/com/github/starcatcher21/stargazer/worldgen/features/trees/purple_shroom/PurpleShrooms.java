@@ -36,10 +36,8 @@ public class PurpleShrooms extends Feature<TreeConfig> {
     }
     public static void init() {
         PurpleBase.purpleInit();
-        MoonBlocks.PURPLE_MUSHROOM_BLOCK.listen(block -> {
             PURPLE = register("PURPLE_SHROOM");
             Purple1.init(PURPLE);
-        });
     }
 
     @Override

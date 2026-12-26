@@ -7,7 +7,7 @@ import net.minecraft.world.level.block.Blocks;
 
 public class Purple1 {
     public static void init(Tree tree) {
-        StarBlocks.COSMIC_BLOCK.listen(tree::addReplacableBlock);
+        tree.addReplacableBlock(StarBlocks.COSMIC_BLOCK.get());
         tree.addReplacableBlock(Blocks.AIR);
         Tree base = PurpleBase.base;
         Tree cap = PurpleBase.cap;

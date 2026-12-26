@@ -1,7 +1,6 @@
 package com.github.starcatcher21.stargazer.block;
 
 import com.github.starcatcher21.stargazer.Stargazer;
-import com.github.starcatcher21.stargazer.block.clases.crystalizer.Crystalizer;
 import com.github.starcatcher21.stargazer.block.clases.crystalizer.CrystalizerEntity;
 import com.github.starcatcher21.stargazer.block.clases.energy.cables.BlueCableEntity;
 import com.github.starcatcher21.stargazer.block.clases.energy.cables.PurpleCableEntity;
@@ -24,80 +23,86 @@ import com.github.starcatcher21.stargazer.block.register.Energy;
 import com.github.starcatcher21.stargazer.block.register.EyeBloodBlocks;
 import com.github.starcatcher21.stargazer.block.register.MoonBlocks;
 import com.github.starcatcher21.stargazer.block.register.StarBlocks;
-import com.github.starcatcher21.starlib.blockitems.BlockEntityRegistry;
-import com.github.starcatcher21.starlib.blockitems.BlockRegistry;
-import dev.architectury.registry.registries.DeferredRegister;
-import dev.architectury.registry.registries.RegistrySupplier;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.entity.BlockEntity;
+import com.github.starcatcher21.starlib.registries.BlockEntityRegistry;
+import com.github.starcatcher21.starlib.registries.Registration;
+import com.github.starcatcher21.starlib.registries.RegistryEntry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.entity.BlockEntityType;
+//? if neoforge {
+import net.neoforged.bus.api.IEventBus;
+//? }
 
 import java.util.Collections;
-import java.util.function.Supplier;
 
 public class BlockTypes {
-    public static final DeferredRegister<BlockEntityType<?>> BLOCK_ENTITIES =
-            DeferredRegister.create(Stargazer.MOD_ID, Registries.BLOCK_ENTITY_TYPE);
+    public static final Registration<BlockEntityType<?>> BLOCK_ENTITIES =
+        new Registration<BlockEntityType<?>>(Stargazer.MOD_ID, BuiltInRegistries.BLOCK_ENTITY_TYPE);
 
-    public static final BlockEntityRegistry BlockEntityRegistry = new BlockEntityRegistry(Stargazer.MOD_ID, BLOCK_ENTITIES);
+    private static final BlockEntityRegistry BlockEntityRegistry = new BlockEntityRegistry(Stargazer.MOD_ID, BLOCK_ENTITIES);
 
-    public static final RegistrySupplier<BlockEntityType<GraveEntity>> GRAVE =
+    public static final RegistryEntry<BlockEntityType<GraveEntity>> GRAVE =
             BlockEntityRegistry.register("grave", GraveEntity::new, ModBlock.GRAVE);
 
-    public static final RegistrySupplier<BlockEntityType<CrystalizerEntity>> CRYSTALIZER =
+    public static final RegistryEntry<BlockEntityType<CrystalizerEntity>> CRYSTALIZER =
             BlockEntityRegistry.register("crystalizer", CrystalizerEntity::new, MoonBlocks.CRYSTALIZER);
 
-    public static final RegistrySupplier<BlockEntityType<StarGeneratorEntity>> STAR_GENERATOR =
+    public static final RegistryEntry<BlockEntityType<StarGeneratorEntity>> STAR_GENERATOR =
             BlockEntityRegistry.register("stargenerator", StarGeneratorEntity::new, Energy.STARGENERATOR);
 
-    public static final RegistrySupplier<BlockEntityType<NightWatcherEntity>> NIGHT_WATCHER =
+    public static final RegistryEntry<BlockEntityType<NightWatcherEntity>> NIGHT_WATCHER =
             BlockEntityRegistry.register("night_watcher", NightWatcherEntity::new, Energy.NIGHT_WATCHER);
 
-    public static final RegistrySupplier<BlockEntityType<StarCrusherEntity>> STAR_CRUSHER =
+    public static final RegistryEntry<BlockEntityType<StarCrusherEntity>> STAR_CRUSHER =
             BlockEntityRegistry.register("star_crusher", StarCrusherEntity::new, Energy.STAR_CRUSHER);
 
-    public static final RegistrySupplier<BlockEntityType<YellowCableEntity>> YELLOW_CABLE =
+    public static final RegistryEntry<BlockEntityType<YellowCableEntity>> YELLOW_CABLE =
             BlockEntityRegistry.register("yellowcable", YellowCableEntity::new, Energy.YELLOW_CABLE);
 
-    public static final RegistrySupplier<BlockEntityType<BlueCableEntity>> BLUE_CABLE =
+    public static final RegistryEntry<BlockEntityType<BlueCableEntity>> BLUE_CABLE =
             BlockEntityRegistry.register("bluecable", BlueCableEntity::new, Energy.BLUE_CABLE);
 
-    public static final RegistrySupplier<BlockEntityType<RedCableEntity>> RED_CABLE =
+    public static final RegistryEntry<BlockEntityType<RedCableEntity>> RED_CABLE =
             BlockEntityRegistry.register("redcable", RedCableEntity::new, Energy.RED_CABLE);
 
-    public static final RegistrySupplier<BlockEntityType<PurpleCableEntity>> PURPLE_CABLE =
+    public static final RegistryEntry<BlockEntityType<PurpleCableEntity>> PURPLE_CABLE =
             BlockEntityRegistry.register("purplecable", PurpleCableEntity::new, Energy.PURPLE_CABLE);
 
-    public static final RegistrySupplier<BlockEntityType<NegativeBlockEntity>> NEGATIVE_BLOCK =
+    public static final RegistryEntry<BlockEntityType<NegativeBlockEntity>> NEGATIVE_BLOCK =
             BlockEntityRegistry.register("negativeblock", NegativeBlockEntity::new, ModBlock.NEGATIVE_BLOCK);
 
-    public static final RegistrySupplier<BlockEntityType<CosmicBlockEntity>> COSMIC_BLOCK =
+    public static final RegistryEntry<BlockEntityType<CosmicBlockEntity>> COSMIC_BLOCK =
             BlockEntityRegistry.register("cosmicblock", CosmicBlockEntity::new, StarBlocks.COSMIC_BLOCK);
 
-    public static final RegistrySupplier<BlockEntityType<StarLeavesEntity>> STAR_LEAVES =
+    public static final RegistryEntry<BlockEntityType<StarLeavesEntity>> STAR_LEAVES =
             BlockEntityRegistry.register("star_leaves", StarLeavesEntity::new, StarBlocks.STAR_LEAVES);
 
-    public static final RegistrySupplier<BlockEntityType<AuroraEntity>> AURORA =
+    public static final RegistryEntry<BlockEntityType<AuroraEntity>> AURORA =
             BlockEntityRegistry.register("aurora", AuroraEntity::new, StarBlocks.AURORA);
 
-    public static final RegistrySupplier<BlockEntityType<StarBarrierBlockEntity>> STAR_BARRIER_BLOCK =
+    public static final RegistryEntry<BlockEntityType<StarBarrierBlockEntity>> STAR_BARRIER_BLOCK =
             BlockEntityRegistry.register("starbarrierblock", StarBarrierBlockEntity::new, StarBlocks.STAR_BARRIER_BLOCK);
 
-    public static final RegistrySupplier<BlockEntityType<BorderBlockEntity>> BORDER_BLOCK =
+    public static final RegistryEntry<BlockEntityType<BorderBlockEntity>> BORDER_BLOCK =
             BlockEntityRegistry.register("borderblock", BorderBlockEntity::new, StarBlocks.BORDER_BLOCK);
 
-    public static final RegistrySupplier<BlockEntityType<StarTrapEntity>> STAR_TRAP =
+    public static final RegistryEntry<BlockEntityType<StarTrapEntity>> STAR_TRAP =
             BlockEntityRegistry.register("startrap", StarTrapEntity::new, MoonBlocks.STAR_TRAP);
 
-    public static final RegistrySupplier<BlockEntityType<EyeJarEntity>> EYE_JAR =
+    public static final RegistryEntry<BlockEntityType<EyeJarEntity>> EYE_JAR =
             BlockEntityRegistry.register("eyejar", EyeJarEntity::new, EyeBloodBlocks.EYE_JAR);
 
-    public static final RegistrySupplier<BlockEntityType<StarDisplayEntity>> STAR_DISPLAY =
+    public static final RegistryEntry<BlockEntityType<StarDisplayEntity>> STAR_DISPLAY =
             BlockEntityRegistry.register("stardisplay", StarDisplayEntity::new, StarBlocks.STAR_DISPLAY);
 
-    public static void init() {
-        BLOCK_ENTITIES.register();
+    public static void init(
+            //? if neoforge {
+            IEventBus modEventBus
+            //? }
+    ) {
+        BLOCK_ENTITIES.register(
+                //? if neoforge {
+                modEventBus
+                //? }
+        );
     }
 }

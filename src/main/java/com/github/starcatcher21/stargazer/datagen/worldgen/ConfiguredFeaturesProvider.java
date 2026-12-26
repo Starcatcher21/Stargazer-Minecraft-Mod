@@ -35,6 +35,7 @@ public class ConfiguredFeaturesProvider {
     public static final ResourceKey<ConfiguredFeature<?, ?>> PETRICY = key("petricy");
     public static final ResourceKey<ConfiguredFeature<?, ?>> UMBRELLA_TREES = key("umbrella_trees");
     public static final ResourceKey<ConfiguredFeature<?, ?>> IRON_ORE = key("iron_ore");
+    public static final ResourceKey<ConfiguredFeature<?, ?>> MARBLE = key("marble");
     public static final ResourceKey<ConfiguredFeature<?, ?>> CRYSTAL_ORE = key("crystal_ore");
     public static final ResourceKey<ConfiguredFeature<?, ?>> YERI_TREES = key("yeri_trees");
     public static final ResourceKey<ConfiguredFeature<?, ?>> YELLOW_NEBULA_TREES = key("yellow_nebula_trees");
@@ -170,6 +171,7 @@ public class ConfiguredFeaturesProvider {
 
         registerCustomGrowOn(context, UMBRELLA_TREES, "umbrella_trees", true, List.of(), List.of(Wander.BORIL.get().defaultBlockState()));
         registerCustomGrowOn(context, IRON_ORE, "iron_ore", true, List.of(), List.of(MoonBlocks.MOON_ROCK.get().defaultBlockState()));
+        registerCustomGrowOn(context, MARBLE, "marble", true, List.of(), List.of(Wander.CRYOSTONE.get().defaultBlockState()));
         registerCustomGrowOn(context, CRYSTAL_ORE, "crystal_ore", true, List.of(), List.of(MoonBlocks.MOON_ROCK.get().defaultBlockState()));
         registerCustomGrowOn(context, YERI_TREES, "yeri_trees", true, List.of(), List.of(RedOrbBlocks.RED_ROCK.get().defaultBlockState()));
         registerCustomGrowOn(context, YELLOW_NEBULA_TREES, "nebula_trees", false, List.of("yellow"), List.of(Blocks.AIR.defaultBlockState()));

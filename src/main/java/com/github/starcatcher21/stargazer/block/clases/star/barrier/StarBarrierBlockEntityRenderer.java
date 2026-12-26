@@ -22,8 +22,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 //? if >= 26.1.2 {
-/*public class StarBarrierBlockEntityRenderer<T extends StarBarrierBlockEntity>
-        implements BlockEntityRenderer<T, StarBarrierBlockEntityRenderState> {
+/*public class StarBarrierBlockEntityRenderer
+        implements BlockEntityRenderer<StarBarrierBlockEntity, StarBarrierBlockEntityRenderState> {
 
     public StarBarrierBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
     }
@@ -72,7 +72,7 @@ import net.minecraft.world.phys.Vec3;
     }
 
     @Override
-    public void extractRenderState(T entity, StarBarrierBlockEntityRenderState state,
+    public void extractRenderState(StarBarrierBlockEntity entity, StarBarrierBlockEntityRenderState state,
                                    float f, Vec3 vec3d,
                                    ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(entity, state, f, vec3d, overlay);

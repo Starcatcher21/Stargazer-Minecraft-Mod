@@ -34,10 +34,8 @@ public class SpiroTrees extends Feature<TreeConfig> {
         return tree;
     }
     public static void init() {
-        RedOrbBlocks.SPIRO_LEAVES.listen(block -> {
             spiro = register("spiro");
             SpiroTree1.init(spiro);
-        });
     }
 
     @Override

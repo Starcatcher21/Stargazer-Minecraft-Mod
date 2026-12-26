@@ -42,6 +42,7 @@ public class PlacedFeaturesProvider {
     public static final ResourceKey<PlacedFeature> UMBRELLA_TREES = key("umbrella_trees");
     public static final ResourceKey<PlacedFeature> UMBRELLA_TREES_TOP = key("umbrella_trees_top");
     public static final ResourceKey<PlacedFeature> IRON_ORE = key("iron_ore");
+    public static final ResourceKey<PlacedFeature> MARBLE = key("marble");
     public static final ResourceKey<PlacedFeature> CRYSTAL_ORE = key("crystal_ore");
     public static final ResourceKey<PlacedFeature> PRISMATIC_ORE = key("prismatic_ore");
     public static final ResourceKey<PlacedFeature> YERI_TREES = key("yeri_trees");
@@ -274,6 +275,8 @@ public class PlacedFeaturesProvider {
                 trap(6, 40, 90, 60, null, false));
         place(context, IRON_ORE, ConfiguredFeaturesProvider.IRON_ORE,
                 trap(3, 70, 160, 140, null, false));
+        place(context, MARBLE, ConfiguredFeaturesProvider.MARBLE,
+                trap(5, -20, 30, 5, null, false));
         place(context, CRYSTAL_ORE, ConfiguredFeaturesProvider.CRYSTAL_ORE,
                 trap(2, 30, 130, 130, null, false));
         place(context, PRISMATIC_ORE, ConfiguredFeaturesProvider.PRISMATIC_ORE,

@@ -35,8 +35,9 @@ import net.minecraft.client.resources.model.BakedModel;
 //? }
 
 public class CrystalizerRenderer implements BlockEntityRenderer<CrystalizerEntity
-        //? if >= 26.1.2
-        //, CrystalizerRenderState
+        //? if >= 26.1.2 {
+        /*, CrystalizerRenderState
+        *///? }
         > {
 
     //? if < 26.1.2 {

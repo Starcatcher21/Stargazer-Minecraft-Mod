@@ -65,30 +65,30 @@ public class ItemTagProvider
     protected void addTags(HolderLookup.Provider wrapperLookup) {
         builder(CustomTags.STAR)
                 .add(Items.NETHER_STAR.builtInRegistryHolder().key())
-                .add(ModItems.PURPLE_STAR.getKey())
-                .add(ModItems.RED_STAR.getKey())
-                .add(ModItems.BLUE_STAR.getKey())
-                .add(ModItems.END_STAR.getKey())
-                .add(ModItems.YELLOW_STAR.getKey());
+                .add(ModItems.PURPLE_STAR.get().builtInRegistryHolder().key())
+                .add(ModItems.RED_STAR.get().builtInRegistryHolder().key())
+                .add(ModItems.BLUE_STAR.get().builtInRegistryHolder().key())
+                .add(ModItems.END_STAR.get().builtInRegistryHolder().key())
+                .add(ModItems.YELLOW_STAR.get().builtInRegistryHolder().key());
         builder(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dusts")))
-                .add(ModItems.IRON_DUST.getKey())
-                .add(ModItems.COPPER_DUST.getKey())
-                .add(ModItems.GOLD_DUST.getKey())
-                .add(ModItems.FULL_MOON_DUST.getKey())
-                .add(ModItems.AMETHYST_DUST.getKey())
-                .add(ModItems.PURE_AMETHYST_DUST.getKey())
-                .add(ModItems.STARDUST.getKey());
+                .add(ModItems.IRON_DUST.get().builtInRegistryHolder().key())
+                .add(ModItems.COPPER_DUST.get().builtInRegistryHolder().key())
+                .add(ModItems.GOLD_DUST.get().builtInRegistryHolder().key())
+                .add(ModItems.FULL_MOON_DUST.get().builtInRegistryHolder().key())
+                .add(ModItems.AMETHYST_DUST.get().builtInRegistryHolder().key())
+                .add(ModItems.PURE_AMETHYST_DUST.get().builtInRegistryHolder().key())
+                .add(ModItems.STARDUST.get().builtInRegistryHolder().key());
         builder(CustomTags.REPAIR_AMETHYST)
-                .add(ModItems.PURE_AMETHYST_DUST.getKey());
-        builder(CustomTags.COPPER_DUST).add(ModItems.COPPER_DUST.getKey());
-        builder(CustomTags.IRON_DUST).add(ModItems.IRON_DUST.getKey());
-        builder(CustomTags.GOLD_DUST).add(ModItems.GOLD_DUST.getKey());
+                .add(ModItems.PURE_AMETHYST_DUST.get().builtInRegistryHolder().key());
+        builder(CustomTags.COPPER_DUST).add(ModItems.COPPER_DUST.get().builtInRegistryHolder().key());
+        builder(CustomTags.IRON_DUST).add(ModItems.IRON_DUST.get().builtInRegistryHolder().key());
+        builder(CustomTags.GOLD_DUST).add(ModItems.GOLD_DUST.get().builtInRegistryHolder().key());
         builder(TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "crops")))
-                .add(Crops.BROODY.getKey(), Crops.DRAGON_CARROT.getKey(), Crops.EYE_BALLS.getKey(), Crops.STARBERRY.getKey());
+                .add(Crops.BROODY.get().builtInRegistryHolder().key(), Crops.DRAGON_CARROT.get().builtInRegistryHolder().key(), Crops.EYE_BALLS.get().builtInRegistryHolder().key(), Crops.STARBERRY.get().builtInRegistryHolder().key());
         builder(CustomTags.COSMIC)
                 .add(StarBlocks.COSMIC_BLOCK.get().asItem().builtInRegistryHolder().key());
         builder(CustomTags.CHESS_BRICK)
-                .add(ModItems.WHITE_BRICK.getKey(), ModItems.BLACK_BRICK.getKey());
+                .add(ModItems.WHITE_BRICK.get().builtInRegistryHolder().key(), ModItems.BLACK_BRICK.get().builtInRegistryHolder().key());
         builder(ItemTags.LOGS)
                 .add(MoonBlocks.MOON_LOG.get().asItem().builtInRegistryHolder().key())
                 .add(MoonBlocks.STRIPPED_MOON_LOG.get().asItem().builtInRegistryHolder().key())
@@ -122,15 +122,15 @@ public class ItemTagProvider
                 .add(Wander.TRUNN_SAPLING.get().asItem().builtInRegistryHolder().key())
                 .add(RedOrbBlocks.YERI_SAPLING.get().asItem().builtInRegistryHolder().key());
         builder(STARDUST)
-                .add(ModItems.STARDUST.getKey());
+                .add(ModItems.STARDUST.get().builtInRegistryHolder().key());
        builder(CustomTags.PURPLE_STAR)
-                .add(ModItems.PURPLE_STAR.getKey());
+                .add(ModItems.PURPLE_STAR.get().builtInRegistryHolder().key());
        builder(CustomTags.RED_STAR)
-                .add(ModItems.RED_STAR.getKey());
+                .add(ModItems.RED_STAR.get().builtInRegistryHolder().key());
        builder(CustomTags.BLUE_STAR)
-                .add(ModItems.BLUE_STAR.getKey());
+                .add(ModItems.BLUE_STAR.get().builtInRegistryHolder().key());
        builder(CustomTags.YELLOW_STAR)
-                .add(ModItems.YELLOW_STAR.getKey());
+                .add(ModItems.YELLOW_STAR.get().builtInRegistryHolder().key());
         builder(CustomTags.MOON_LOG)
                 .add(MoonBlocks.MOON_LOG.get().asItem().builtInRegistryHolder().key())
                 .add(MoonBlocks.STRIPPED_MOON_LOG.get().asItem().builtInRegistryHolder().key());
@@ -169,36 +169,36 @@ public class ItemTagProvider
         builder(CustomTags.STAR_FLOWER)
                 .add(StarBlocks.STAR_FLOWER.get().asItem().builtInRegistryHolder().key());
         builder(CustomTags.ECTOPLASM)
-                .add(ModItems.ECTOPLASM.getKey())
-                .add(ModItems.COOLER_ECTOPLASM.getKey());
+                .add(ModItems.ECTOPLASM.get().builtInRegistryHolder().key())
+                .add(ModItems.COOLER_ECTOPLASM.get().builtInRegistryHolder().key());
         builder(ItemTags.HEAD_ARMOR)
-                .add(ModItems.MOON_HELMET.getKey())
-                .add(ModItems.AMETHYST_HELMET.getKey())
-                .add(ModItems.JESTER_HELMET.getKey());
+                .add(ModItems.MOON_HELMET.get().builtInRegistryHolder().key())
+                .add(ModItems.AMETHYST_HELMET.get().builtInRegistryHolder().key())
+                .add(ModItems.JESTER_HELMET.get().builtInRegistryHolder().key());
         builder(ItemTags.CHEST_ARMOR)
-                .add(ModItems.MOON_CHESTPLATE.getKey())
-                .add(ModItems.AMETHYST_CHESTPLATE.getKey())
-                .add(ModItems.JESTER_CHESTPLATE.getKey());
+                .add(ModItems.MOON_CHESTPLATE.get().builtInRegistryHolder().key())
+                .add(ModItems.AMETHYST_CHESTPLATE.get().builtInRegistryHolder().key())
+                .add(ModItems.JESTER_CHESTPLATE.get().builtInRegistryHolder().key());
         builder(ItemTags.FOOT_ARMOR)
-                .add(ModItems.MOON_BOOTS.getKey())
-                .add(ModItems.AMETHYST_BOOTS.getKey())
-                .add(ModItems.JESTER_BOOTS.getKey());
+                .add(ModItems.MOON_BOOTS.get().builtInRegistryHolder().key())
+                .add(ModItems.AMETHYST_BOOTS.get().builtInRegistryHolder().key())
+                .add(ModItems.JESTER_BOOTS.get().builtInRegistryHolder().key());
         builder(ItemTags.LEG_ARMOR)
-                .add(ModItems.MOON_LEGGINS.getKey())
-                .add(ModItems.AMETHYST_LEGGINS.getKey())
-                .add(ModItems.JESTER_LEGGINS.getKey());
+                .add(ModItems.MOON_LEGGINS.get().builtInRegistryHolder().key())
+                .add(ModItems.AMETHYST_LEGGINS.get().builtInRegistryHolder().key())
+                .add(ModItems.JESTER_LEGGINS.get().builtInRegistryHolder().key());
         builder(CustomTags.REPAIR_MOON)
-                .add(ModItems.CRYSTAL_MOON.getKey());
+                .add(ModItems.CRYSTAL_MOON.get().builtInRegistryHolder().key());
         builder(CustomTags.GEM)
-                .add(ModItems.RED_GEM.getKey())
-                .add(ModItems.GREEN_GEM.getKey())
-                .add(ModItems.PURPLE_GEM.getKey())
-                .add(ModItems.CRYSTAL_MOON.getKey())
-                .add(ModItems.SOL_CRYSTAL.getKey());
+                .add(ModItems.RED_GEM.get().builtInRegistryHolder().key())
+                .add(ModItems.GREEN_GEM.get().builtInRegistryHolder().key())
+                .add(ModItems.PURPLE_GEM.get().builtInRegistryHolder().key())
+                .add(ModItems.CRYSTAL_MOON.get().builtInRegistryHolder().key())
+                .add(ModItems.SOL_CRYSTAL.get().builtInRegistryHolder().key());
         builder(ItemTags.SWORDS)
-                .add(ModItems.GRASS_SWORD.getKey())
-                .add(ModItems.PURE_GOLD_SWORD.getKey())
-                .add(ModItems.DEMONIC_SWORD.getKey());
+                .add(ModItems.GRASS_SWORD.get().builtInRegistryHolder().key())
+                .add(ModItems.PURE_GOLD_SWORD.get().builtInRegistryHolder().key())
+                .add(ModItems.DEMONIC_SWORD.get().builtInRegistryHolder().key());
     }
 }
 //? }

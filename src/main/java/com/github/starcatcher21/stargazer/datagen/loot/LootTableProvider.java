@@ -148,6 +148,8 @@ public class LootTableProvider
         add(Wander.MARBLE_SLAB.get(), createSlabItemTable(Wander.MARBLE_SLAB.get()));
         dropSelf(Wander.MARBLE_WALL.get());
         dropSelf(Wander.MARBLE_PILLAR.get());
+        dropSelf(SpaceStation.METAL_CASING.get());
+        dropSelf(SpaceStation.METAL_PANEL.get());
         add(Wander.TRUNN_LEAVES.get(), createLeavesDrops(Wander.TRUNN_LEAVES.get(), Wander.TRUNN_SAPLING.get(), 0.035F));
         add(MoonBlocks.FUZZY_LEAVES.get(), createLeavesDrops(MoonBlocks.FUZZY_LEAVES.get(), MoonBlocks.FUZZY_BALL.get(), 0.035F));
         add(Wander.UMBRELLA_LEAVES.get(), createLeavesDrops(Wander.UMBRELLA_LEAVES.get(), Wander.UMBRELLA_SAPLING.get(), 0.035F));

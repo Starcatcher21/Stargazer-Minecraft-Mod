@@ -22,8 +22,8 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 //? if >= 26.1.2 {
-/*public class AuroraEntityRenderer<T extends AuroraEntity>
-        implements BlockEntityRenderer<T, AuroraBlockEntityRenderState> {
+/*public class AuroraEntityRenderer
+        implements BlockEntityRenderer<AuroraEntity, AuroraBlockEntityRenderState> {
 
     public AuroraEntityRenderer(BlockEntityRendererProvider.Context ctx) {
     }
@@ -73,7 +73,7 @@ import net.minecraft.world.phys.Vec3;
     }
 
     @Override
-    public void extractRenderState(T entity, AuroraBlockEntityRenderState state,
+    public void extractRenderState(AuroraEntity entity, AuroraBlockEntityRenderState state,
                                    float f, Vec3 vec3d,
                                    ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(entity, state, f, vec3d, overlay);

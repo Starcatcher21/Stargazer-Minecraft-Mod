@@ -14,12 +14,12 @@ public final class ParticlesClient {
     }
 
     public static void init() {
-        ParticleProviderRegistry.register(Particles.YELLOW_STAR, StarParticle2.Factory::new);
-        ParticleProviderRegistry.register(Particles.RED_STAR, StarParticle2.Factory::new);
-        ParticleProviderRegistry.register(Particles.BLUE_STAR, StarParticle2.Factory::new);
-        ParticleProviderRegistry.register(Particles.PURPLE_STAR, StarParticle2.Factory::new);
-        ParticleProviderRegistry.register(Particles.STAR, StarParticle2.Factory::new);
-        ParticleProviderRegistry.register(Particles.TINTED_STAR, StarParticle.TintedLeavesFactory::new);
+        ParticleProviderRegistry.register(Particles.YELLOW_STAR.get(), StarParticle2.Factory::new);
+        ParticleProviderRegistry.register(Particles.RED_STAR.get(), StarParticle2.Factory::new);
+        ParticleProviderRegistry.register(Particles.BLUE_STAR.get(), StarParticle2.Factory::new);
+        ParticleProviderRegistry.register(Particles.PURPLE_STAR.get(), StarParticle2.Factory::new);
+        ParticleProviderRegistry.register(Particles.STAR.get(), StarParticle2.Factory::new);
+        ParticleProviderRegistry.register(Particles.TINTED_STAR.get(), StarParticle.TintedLeavesFactory::new);
         //? if fabric {
         /*net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(Particles.YELLOW_STAR.get(), StarParticle2.Factory::new);
         net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(Particles.RED_STAR.get(),    StarParticle2.Factory::new);

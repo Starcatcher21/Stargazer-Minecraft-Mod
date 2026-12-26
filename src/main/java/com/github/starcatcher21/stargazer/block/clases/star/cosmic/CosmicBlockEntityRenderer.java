@@ -29,8 +29,8 @@ import java.util.EnumSet;
 /*@Environment(value = EnvType.CLIENT)
  *///? }
 //? if >= 26.1.2 {
-/*public class CosmicBlockEntityRenderer<T extends CosmicBlockEntity>
-        implements BlockEntityRenderer<T, CosmicBlockEntityRenderState> {
+/*public class CosmicBlockEntityRenderer
+        implements BlockEntityRenderer<CosmicBlockEntity, CosmicBlockEntityRenderState> {
 
     public CosmicBlockEntityRenderer(BlockEntityRendererProvider.Context ctx) {
     }
@@ -92,7 +92,7 @@ import java.util.EnumSet;
     }
 
     @Override
-    public void extractRenderState(T entity, CosmicBlockEntityRenderState state,
+    public void extractRenderState(CosmicBlockEntity entity, CosmicBlockEntityRenderState state,
                                    float f, Vec3 vec3d,
                                    ModelFeatureRenderer.CrumblingOverlay overlay) {
         BlockEntityRenderer.super.extractRenderState(entity, state, f, vec3d, overlay);

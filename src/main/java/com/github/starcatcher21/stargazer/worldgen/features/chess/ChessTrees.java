@@ -50,7 +50,6 @@ public class ChessTrees extends Feature<TreeConfig> {
         return tree;
     }
     public static void init() {
-        Chess.BLACK_CHESSBOARD.listen(block -> {
             WPAWN = register("wpawn");
             BPAWN = registerBlack("bpawn");
             WROOK = register("wrook");
@@ -75,7 +74,6 @@ public class ChessTrees extends Feature<TreeConfig> {
             Queen.init(BQUEEN);
             Horse.init(WHORSE);
             Horse.init(BHORSE);
-        });
     }
 
     @Override

@@ -4,7 +4,7 @@ import com.github.starcatcher21.stargazer.block.ModBlock;
 import com.github.starcatcher21.stargazer.block.clases.StarBerryBushBlock;
 import com.github.starcatcher21.stargazer.block.clases.moon.plants.MoonCrop;
 import com.github.starcatcher21.stargazer.item.ModItems;
-import dev.architectury.registry.registries.RegistrySupplier;
+import com.github.starcatcher21.starlib.registries.RegistryEntry;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -24,7 +24,7 @@ import net.minecraft.world.level.Level;
 *///?}
 
 public class Crops {
-    public static final RegistrySupplier<Block> DRAGON_CARROT_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
+    public static final RegistryEntry<Block> DRAGON_CARROT_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
             "dragon_carrot_block",
             (settings) -> new MoonCrop(settings, null),
             BlockBehaviour.Properties.of()
@@ -37,7 +37,7 @@ public class Crops {
                     .sound(SoundType.GRASS)
                     .pushReaction(PushReaction.DESTROY));
 
-    public static final RegistrySupplier<Item> DRAGON_CARROT = ModItems.ITEMS_REGISTRY.register(
+    public static final RegistryEntry<Item> DRAGON_CARROT = ModItems.ITEMS_REGISTRY.register(
             "dragon_carrot",
             ModItems.ITEMS_REGISTRY.createBlockItemWithUniqueName(DRAGON_CARROT_BLOCK),
             new Item.Properties().food(
@@ -51,7 +51,7 @@ public class Crops {
                     //?}
             ));
 
-    public static final RegistrySupplier<Block> BROODY_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
+    public static final RegistryEntry<Block> BROODY_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
             "broody_block",
             (settings) -> new MoonCrop(settings, null),
             BlockBehaviour.Properties.of()
@@ -64,7 +64,7 @@ public class Crops {
                     .sound(SoundType.GRASS)
                     .pushReaction(PushReaction.DESTROY));
 
-    public static RegistrySupplier<Item> BROODY = ModItems.ITEMS_REGISTRY.register(
+    public static RegistryEntry<Item> BROODY = ModItems.ITEMS_REGISTRY.register(
             "broody",
             ModItems.ITEMS_REGISTRY.createBlockItemWithUniqueName(BROODY_BLOCK),
             new Item.Properties().food(
@@ -78,7 +78,7 @@ public class Crops {
                     //?}
             ));
 
-    public static final RegistrySupplier<Block> EYE_BALLS_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
+    public static final RegistryEntry<Block> EYE_BALLS_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
             "eye_balls_block",
             (settings) -> new MoonCrop(settings, null),
             BlockBehaviour.Properties.of()
@@ -91,7 +91,7 @@ public class Crops {
                     .sound(SoundType.GRASS)
                     .pushReaction(PushReaction.DESTROY));
 
-    public static RegistrySupplier<Item> EYE_BALLS = ModItems.ITEMS_REGISTRY.register(
+    public static RegistryEntry<Item> EYE_BALLS = ModItems.ITEMS_REGISTRY.register(
             "eye_balls",
             ModItems.ITEMS_REGISTRY.createBlockItemWithUniqueName(EYE_BALLS_BLOCK),
             //? if >= 26.2 {
@@ -120,7 +120,7 @@ public class Crops {
             )
             //?}
     );
-    public static final RegistrySupplier<Block> BRUNT_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
+    public static final RegistryEntry<Block> BRUNT_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
             "brunt_block",
             (settings) -> new MoonCrop(settings, null),
             BlockBehaviour.Properties.of()
@@ -133,13 +133,13 @@ public class Crops {
                     .sound(SoundType.GRASS)
                     .pushReaction(PushReaction.DESTROY));
 
-    public static final RegistrySupplier<Item> BRUNT_SEEDS = ModItems.ITEMS_REGISTRY.register(
+    public static final RegistryEntry<Item> BRUNT_SEEDS = ModItems.ITEMS_REGISTRY.register(
             "brunt_seeds",
             ModItems.ITEMS_REGISTRY.createBlockItemWithUniqueName(BRUNT_BLOCK),
             new Item.Properties());
 
 
-    public static final RegistrySupplier<Block> SPINNY_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
+    public static final RegistryEntry<Block> SPINNY_BLOCK = ModBlock.BLOCK_REGISTRY.registerWoItem(
             "spinny_block",
             (settings) -> new MoonCrop(settings, null),
             BlockBehaviour.Properties.of()
@@ -152,12 +152,12 @@ public class Crops {
                     .sound(SoundType.GRASS)
                     .pushReaction(PushReaction.DESTROY));
 
-    public static final RegistrySupplier<Item> SPINNY_SEEDS = ModItems.ITEMS_REGISTRY.register(
+    public static final RegistryEntry<Item> SPINNY_SEEDS = ModItems.ITEMS_REGISTRY.register(
             "spinny_seeds",
             ModItems.ITEMS_REGISTRY.createBlockItemWithUniqueName(SPINNY_BLOCK),
             new Item.Properties());
 
-    public static final RegistrySupplier<Block> STARBERRY_BUSH = ModBlock.BLOCK_REGISTRY.registerWoItem("starberry_bush", StarBerryBushBlock::new, BlockBehaviour.Properties.of()
+    public static final RegistryEntry<Block> STARBERRY_BUSH = ModBlock.BLOCK_REGISTRY.registerWoItem("starberry_bush", StarBerryBushBlock::new, BlockBehaviour.Properties.of()
             //? if >= 26.2 {
             /*.noCollision()
             *///?} else {
@@ -168,7 +168,7 @@ public class Crops {
             .sound(SoundType.GRASS)
             .pushReaction(PushReaction.DESTROY)
     );
-    public static final RegistrySupplier<Item> STARBERRY = ModItems.ITEMS_REGISTRY.register(
+    public static final RegistryEntry<Item> STARBERRY = ModItems.ITEMS_REGISTRY.register(
             "starberry",
             ModItems.ITEMS_REGISTRY.createBlockItemWithUniqueName(STARBERRY_BUSH),
             new Item.Properties()

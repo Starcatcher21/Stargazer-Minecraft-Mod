@@ -27,11 +27,9 @@ public class EyeBirchTrees extends Feature<TreeConfig> {
     }
 
     public static void init() {
-        EyeBloodBlocks.EYE_LEAVES.listen(block ->{
             for (int i = 5; i < 12; i++) {
                 register("EyeBirch"+i, i);
             }
-        });
     }
 
     public static Tree register(String name, int height) {
